@@ -1,0 +1,31 @@
+:root {
+  --navy: #0F2C59;
+  --navy-light: #1E3A8A;
+  --emerald: #10B981;
+  --emerald-teal: #0D9488;
+  --bg: #F8FAFC;
+  --text: #1E293B;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.ad-slot {
+  background: #F1F5F9;
+  border: 1px dashed #CBD5E1;
+  color: #64748B;
+  font-size: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.75rem;
+}
+
+.cat-btn.active {
+  background-color: var(--navy);
+  color: #FFFFFF;
+  border-color: var(--navy);
+}

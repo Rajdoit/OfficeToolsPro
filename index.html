@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OfficeTools Pro — All-in-One Hindi Font, PDF &amp; Office Utilities</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/style.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: { DEFAULT: '#0F2C59', light: '#1E3A8A' },
+            emerald: { DEFAULT: '#10B981', teal: '#0D9488', soft: '#ECFDF5' },
+            charcoal: '#1E293B'
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Navbar -->
+  <header class="bg-navy text-white sticky top-0 z-50 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center space-x-3">
+        <div class="w-9 h-9 rounded-lg bg-emerald flex items-center justify-center font-bold text-white shadow">OT</div>
+        <div>
+          <span class="text-xl font-bold tracking-tight">OfficeTools<span class="text-emerald">Pro</span></span>
+          <p class="text-[11px] text-slate-300 leading-none hidden sm:block">Hindi &amp; Office Utility Hub</p>
+        </div>
+      </a>
+      <nav class="hidden md:flex items-center space-x-6 text-sm font-medium">
+        <a href="tools/unicode-to-devlys.html" class="hover:text-emerald transition">Unicode ↔ DevLys</a>
+        <a href="#tools" class="hover:text-emerald transition">All 15 Tools</a>
+      </nav>
+      <input id="toolSearch" oninput="filterTools()" type="text" placeholder="Search tools..." class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/20 text-sm text-white placeholder-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald w-40 sm:w-56" />
+    </div>
+  </header>
+
+  <!-- Top AdSense Banner -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4 w-full">
+    <div class="ad-slot h-20 w-full">Advertisement Slot — Top Leaderboard (728×90 / Responsive)</div>
+  </div>
+
+  <!-- Tools Grid -->
+  <main id="tools" class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-6 gap-4">
+      <div>
+        <h1 class="text-2xl sm:text-3xl font-bold text-navy">All-in-One Office &amp; Exam Tools</h1>
+        <p class="text-sm text-slate-500 mt-1">Explore our growing collection of fast, free, browser-based utility tools.</p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button onclick="setCategory('all', this)" class="cat-btn active px-4 py-1.5 rounded-full text-xs font-semibold border border-slate-300 bg-white">All Tools</button>
+        <button onclick="setCategory('font', this)" class="cat-btn px-4 py-1.5 rounded-full text-xs font-semibold border border-slate-300 bg-white">Hindi Converters</button>
+        <button onclick="setCategory('image', this)" class="cat-btn px-4 py-1.5 rounded-full text-xs font-semibold border border-slate-300 bg-white">Image &amp; Form Tools</button>
+        <button onclick="setCategory('pdf', this)" class="cat-btn px-4 py-1.5 rounded-full text-xs font-semibold border border-slate-300 bg-white">PDF Tools</button>
+        <button onclick="setCategory('utility', this)" class="cat-btn px-4 py-1.5 rounded-full text-xs font-semibold border border-slate-300 bg-white">Scan &amp; Utilities</button>
+      </div>
+    </div>
+
+    <div id="toolsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <!-- 1 -->
+      <a href="tools/unicode-to-devlys.html" class="tool-card bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:shadow-md hover:border-emerald transition block" data-cat="font">
+        <div class="flex justify-between items-start mb-3">
+          <div class="w-10 h-10 rounded-xl bg-navy text-white flex items-center justify-center font-bold">W</div>
+          <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-soft text-emerald-teal">LIVE</span>
+        </div>
+        <h3 class="font-bold text-navy">Unicode ↔ Devlys 010 (.docx)</h3>
+        <p class="text-xs text-slate-500 mt-1">Preserve Word formatting, tables, bold, English words &amp; numbers.</p>
+        <span class="inline-block mt-4 text-xs font-semibold text-emerald-teal">Open Tool →</span>
+      </a>
+      <!-- 2 -->
+      <div class="tool-card bg-white rounded-2xl border border-slate-200 p-5 shadow-sm" data-cat="image">
+        <div class="flex justify-between items-start mb-3">
+          <div class="w-10 h-10 rounded-xl bg-emerald text-white flex items-center justify-center font-bold">KB</div>
+          <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-soft text-emerald-teal">LIVE</span>
+        </div>
+        <h3 class="font-bold text-navy">Exact KB Image Resizer</h3>
+        <p class="text-xs text-slate-500 mt-1">Compress JPG/PNG to 20KB, 50KB, or 100KB for exam forms.</p>
+      </div>
+      <!-- 3 -->
+      <div class="tool-card bg-white rounded-2xl border border-slate-200 p-5 shadow-sm" data-cat="image">
+        <div class="flex justify-between items-start mb-3">
+          <div class="w-10 h-10 rounded-xl bg-navy-light text-white flex items-center justify-center font-bold">ID</div>
+          <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-soft text-emerald-teal">LIVE</span>
+        </div>
+        <h3 class="font-bold text-navy">Photo + Name &amp; Date Maker</h3>
+        <p class="text-xs text-slate-500 mt-1">Add crisp Name &amp; Date strip under passport photo for SSC/RPSC/UPSC.</p>
+      </div>
+      <!-- 4 -->
+      <div class="tool-card bg-white rounded-2xl border border-slate-200 p-5 shadow-sm" data-cat="utility">
+        <div class="flex justify-between items-start mb-3">
+          <div class="w-10 h-10 rounded-xl bg-emerald-teal text-white flex items-center justify-center font-bold">AGE</div>
+          <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-soft text-emerald-teal">LIVE</span>
+        </div>
+        <h3 class="font-bold text-navy">Exact Age Calculator</h3>
+        <p class="text-xs text-slate-500 mt-1">Calculate exact Years, Months &amp; Days as of any exam cut-off date.</p>
+      </div>
+      <!-- 5 -->
+      <div class="tool-card bg-white rounded-2xl border border-slate-200 p-5 shadow-sm" data-cat="utility">
+        <div class="flex justify-between items-start mb-3">
+          <div class="w-10 h-10 rounded-xl bg-navy text-white flex items-center justify-center font-bold">A</div>
+          <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-soft text-emerald-teal">LIVE</span>
+        </div>
+        <h3 class="font-bold text-navy">Word Counter &amp; Case Converter</h3>
+        <p class="text-xs text-slate-500 mt-1">Count words/characters and convert UPPERCASE, lowercase, or Title Case.</p>
+      </div>
+      <!-- 6 -->
+      <div class="tool-card bg-white rounded-2xl border border-slate-200 p-5 shadow-sm" data-cat="utility">
+        <div class="flex justify-between items-start mb-3">
+          <div class="w-10 h-10 rounded-xl bg-charcoal text-white flex items-center justify-center font-bold">QR</div>
+          <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-soft text-emerald-teal">LIVE</span>
+        </div>
+        <h3 class="font-bold text-navy">QR Code Generator</h3>
+        <p class="text-xs text-slate-500 mt-1">Create instant QR codes for UPI links, websites, Wi-Fi, or text.</p>
+      </div>
+      <!-- 7-15 Coming Soon -->
+      <div class="tool-card bg-white/80 rounded-2xl border border-dashed border-slate-300 p-5" data-cat="font">
+        <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-500">SOON</span>
+        <h3 class="font-bold text-navy mt-3">Unicode ↔ KrutiDev 010</h3>
+        <p class="text-xs text-slate-500 mt-1">Convert Hindi text &amp; Word documents for UP, MP, Bihar &amp; typing tests.</p>
+      </div>
+      <div class="tool-card bg-white/80 rounded-2xl border border-dashed border-slate-300 p-5" data-cat="font">
+        <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-500">SOON</span>
+        <h3 class="font-bold text-navy mt-3">Chanakya ↔ Unicode Converter</h3>
+        <p class="text-xs text-slate-500 mt-1">Fast converter for DTP, printing press &amp; newspaper layouts.</p>
+      </div>
+      <div class="tool-card bg-white/80 rounded-2xl border border-dashed border-slate-300 p-5" data-cat="pdf">
+        <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-500">SOON</span>
+        <h3 class="font-bold text-navy mt-3">Merge PDF Files</h3>
+        <p class="text-xs text-slate-500 mt-1">Combine multiple PDF documents into one single ordered PDF.</p>
+      </div>
+      <div class="tool-card bg-white/80 rounded-2xl border border-dashed border-slate-300 p-5" data-cat="pdf">
+        <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-500">SOON</span>
+        <h3 class="font-bold text-navy mt-3">Split / Extract PDF</h3>
+        <p class="text-xs text-slate-500 mt-1">Extract specific pages or split large PDF files instantly.</p>
+      </div>
+      <div class="tool-card bg-white/80 rounded-2xl border border-dashed border-slate-300 p-5" data-cat="pdf">
+        <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-500">SOON</span>
+        <h3 class="font-bold text-navy mt-3">Compress PDF (100KB)</h3>
+        <p class="text-xs text-slate-500 mt-1">Reduce PDF size without losing text readability for online portals.</p>
+      </div>
+      <div class="tool-card bg-white/80 rounded-2xl border border-dashed border-slate-300 p-5" data-cat="pdf">
+        <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-500">SOON</span>
+        <h3 class="font-bold text-navy mt-3">JPG / PNG to PDF</h3>
+        <p class="text-xs text-slate-500 mt-1">Convert photos and scanned documents into a clean A4 PDF.</p>
+      </div>
+      <div class="tool-card bg-white/80 rounded-2xl border border-dashed border-slate-300 p-5" data-cat="image">
+        <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-500">SOON</span>
+        <h3 class="font-bold text-navy mt-3">Passport Photo A4 Sheet</h3>
+        <p class="text-xs text-slate-500 mt-1">Create 8 or 12 ready-to-print passport photos on a single A4 sheet.</p>
+      </div>
+      <div class="tool-card bg-white/80 rounded-2xl border border-dashed border-slate-300 p-5" data-cat="utility">
+        <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-500">SOON</span>
+        <h3 class="font-bold text-navy mt-3">Document Scanner (Camera)</h3>
+        <p class="text-xs text-slate-500 mt-1">Capture photos with phone camera &amp; apply B&amp;W / Magic Color filter.</p>
+      </div>
+      <div class="tool-card bg-white/80 rounded-2xl border border-dashed border-slate-300 p-5" data-cat="utility">
+        <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-500">SOON</span>
+        <h3 class="font-bold text-navy mt-3">Image to Text (OCR)</h3>
+        <p class="text-xs text-slate-500 mt-1">Extract Hindi &amp; English text from scanned images or screenshots.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="bg-charcoal text-slate-300 mt-12 py-6 text-center text-xs">
+    © 2026 <strong class="text-white">OfficeToolsPro</strong>. All rights reserved.
+  </footer>
+
+  <script>
+    let activeCat = 'all';
+    function setCategory(cat, btn) {
+      activeCat = cat;
+      document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      filterTools();
+    }
+    function filterTools() {
+      const q = document.getElementById('toolSearch').value.toLowerCase();
+      document.querySelectorAll('.tool-card').forEach(card => {
+        const matchCat = activeCat === 'all' || card.dataset.cat === activeCat;
+        card.style.display = (matchCat && card.innerText.toLowerCase().includes(q)) ? '' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>
