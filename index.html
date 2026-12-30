@@ -1,190 +1,742 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OfficeTools Pro — All-in-One Hindi Font, PDF &amp; Office Utilities</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="css/style.css" />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            navy: { DEFAULT: '#0F2C59', light: '#1E3A8A' },
-            emerald: { DEFAULT: '#10B981', teal: '#0D9488', soft: '#ECFDF5' },
-            charcoal: '#1E293B'
-          }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OfficeTools Pro — Unicode to DevLys 010 (.docx) &amp; All-in-One Office Utilities</title>
+    <meta name="description" content="Convert Unicode Hindi MS Word (.docx) files to DevLys 010 & Kruti Dev 010 while preserving tables, bold, alignment, English words & numbers. Free online PDF, Image & Exam Form tools.">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+                    colors: {
+                        navy: { DEFAULT: '#0F2C59', light: '#1E3A8A', dark: '#0A1E3D' },
+                        emerald: { DEFAULT: '#10B981', teal: '#0D9488', soft: '#ECFDF5' },
+                        charcoal: '#1E293B',
+                        softbg: '#F8FAFC'
+                    }
+                }
+            }
         }
-      }
-    }
-  </script>
+    </script>
+
+    <!-- Fonts, Icons & Libraries -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="bg-softbg text-charcoal dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 font-sans antialiased">
 
-  <!-- Navbar -->
-  <header class="bg-navy text-white sticky top-0 z-50 shadow-md">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-      <a href="index.html" class="flex items-center space-x-3">
-        <div class="w-9 h-9 rounded-lg bg-emerald flex items-center justify-center font-bold text-white shadow">OT</div>
-        <div>
-          <span class="text-xl font-bold tracking-tight">OfficeTools<span class="text-emerald">Pro</span></span>
-          <p class="text-[11px] text-slate-300 leading-none hidden sm:block">Hindi &amp; Office Utility Hub</p>
+    <!-- Sticky Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-navy/95 dark:bg-navy-dark/95 backdrop-blur-md border-b border-navy-light/50 text-white shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 gap-3">
+                <a href="index.html" class="flex items-center gap-2.5 shrink-0">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald to-emerald-teal flex items-center justify-center text-white shadow-md shadow-emerald/30 font-extrabold text-sm">OT</div>
+                    <div class="leading-tight">
+                        <span class="font-extrabold text-lg tracking-tight text-white">OfficeTools <span class="text-emerald">Pro</span></span>
+                        <span class="hidden sm:block text-[10px] font-medium text-slate-300 uppercase tracking-wider">Hindi &amp; Office Utility Hub</span>
+                    </div>
+                </a>
+
+                <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-200">
+                    <a href="tools/unicode-to-devlys.html" class="hover:text-emerald transition">Unicode ↔ DevLys</a>
+                    <a href="#tools-hub" onclick="setCategory('pdf')" class="hover:text-emerald transition">PDF Tools</a>
+                    <a href="#tools-hub" onclick="setCategory('image')" class="hover:text-emerald transition">Image &amp; Forms</a>
+                    <a href="#tools-hub" onclick="setCategory('utility')" class="hover:text-emerald transition">Scan &amp; Utilities</a>
+                </nav>
+
+                <div class="flex items-center gap-2 sm:gap-3 justify-end">
+                    <span class="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald/15 text-emerald border border-emerald/30 whitespace-nowrap">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald animate-pulse"></span>
+                        100% Client-Side Safe
+                    </span>
+                    <div class="relative hidden sm:block w-44 md:w-52">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                        <input id="navSearchInput" type="text" placeholder="Search tools..."
+                            class="w-full pl-8 pr-3 py-1.5 text-sm rounded-lg bg-white/10 text-white placeholder-slate-300 border border-white/15 focus:border-emerald focus:bg-white/15 outline-none transition">
+                    </div>
+                    <button id="themeToggle" aria-label="Toggle Dark Mode"
+                        class="w-9 h-9 rounded-lg flex items-center justify-center bg-white/10 text-white hover:bg-white/20 transition shrink-0">
+                        <i class="fa-solid fa-moon dark:hidden"></i>
+                        <i class="fa-solid fa-sun hidden dark:inline text-emerald"></i>
+                    </button>
+                </div>
+            </div>
         </div>
-      </a>
-      <nav class="hidden md:flex items-center space-x-6 text-sm font-medium">
-        <a href="tools/unicode-to-devlys.html" class="hover:text-emerald transition">Unicode ↔ DevLys</a>
-        <a href="#tools" class="hover:text-emerald transition">All 15 Tools</a>
-      </nav>
-      <input id="toolSearch" oninput="filterTools()" type="text" placeholder="Search tools..." class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/20 text-sm text-white placeholder-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald w-40 sm:w-56" />
+    </header>
+
+    <!-- AdSense Slot 1: Top Header Leaderboard Banner -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
+        <div class="ad-slot rounded-xl p-3 text-center flex flex-col items-center justify-center min-h-[90px]">
+            <span class="text-[10px] font-semibold uppercase tracking-widest text-navy dark:text-emerald mb-0.5">Advertisement Space (728×90 Leaderboard / Responsive)</span>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Paste your Google AdSense Top Header Banner code inside this container.</p>
+        </div>
     </div>
-  </header>
 
-  <!-- Top AdSense Banner -->
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4 w-full">
-    <div class="ad-slot h-20 w-full">Advertisement Slot — Top Leaderboard (728×90 / Responsive)</div>
-  </div>
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
 
-  <!-- Tools Grid -->
-  <main id="tools" class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full">
-    <div class="flex flex-col md:flex-row md:items-end justify-between mb-6 gap-4">
-      <div>
-        <h1 class="text-2xl sm:text-3xl font-bold text-navy">All-in-One Office &amp; Exam Tools</h1>
-        <p class="text-sm text-slate-500 mt-1">Explore our growing collection of fast, free, browser-based utility tools.</p>
-      </div>
-      <div class="flex flex-wrap gap-2">
-        <button onclick="setCategory('all', this)" class="cat-btn active px-4 py-1.5 rounded-full text-xs font-semibold border border-slate-300 bg-white">All Tools</button>
-        <button onclick="setCategory('font', this)" class="cat-btn px-4 py-1.5 rounded-full text-xs font-semibold border border-slate-300 bg-white">Hindi Converters</button>
-        <button onclick="setCategory('image', this)" class="cat-btn px-4 py-1.5 rounded-full text-xs font-semibold border border-slate-300 bg-white">Image &amp; Form Tools</button>
-        <button onclick="setCategory('pdf', this)" class="cat-btn px-4 py-1.5 rounded-full text-xs font-semibold border border-slate-300 bg-white">PDF Tools</button>
-        <button onclick="setCategory('utility', this)" class="cat-btn px-4 py-1.5 rounded-full text-xs font-semibold border border-slate-300 bg-white">Scan &amp; Utilities</button>
-      </div>
+        <!-- HERO SECTION: Flagship Unicode to DevLys 010 (.docx) Tool -->
+        <section id="hero-converter" class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+            <div class="xl:col-span-9 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+                <div class="p-6 sm:p-8 bg-gradient-to-r from-navy via-navy to-navy-light text-white">
+                    <div class="flex flex-wrap items-center gap-2 mb-3">
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald text-white shadow-sm">
+                            <i class="fa-solid fa-bolt"></i> Flagship Tool v2.1
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-white/15 text-emerald-soft border border-emerald/40 backdrop-blur">
+                            <i class="fa-solid fa-shield-halved text-emerald"></i> 100% Formatting Safe
+                        </span>
+                    </div>
+                    <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Unicode to DevLys 010 Converter (.docx &amp; Live Text)</h1>
+                    <p class="mt-2 text-slate-200 text-sm sm:text-base max-w-3xl">
+                        Upload your formatted MS Word letter (<strong>.docx</strong>) in Mangal/Nirmala Unicode Hindi. We convert <strong>only Hindi text</strong> to DevLys 010 while keeping tables, bold, italic, alignment, margins, <strong>English words &amp; numbers (2026, RPSC, Ref. No.)</strong> completely intact.
+                    </p>
+                </div>
+
+                <!-- Tabs -->
+                <div class="border-b border-slate-200 dark:border-slate-800 px-4 sm:px-8 flex gap-2 bg-slate-50 dark:bg-slate-900/60 overflow-x-auto">
+                    <button id="tabDocxBtn" onclick="switchHeroTab('docx')"
+                        class="py-3.5 px-4 text-sm font-semibold border-b-2 border-emerald text-navy dark:text-emerald flex items-center gap-2 whitespace-nowrap transition">
+                        <i class="fa-solid fa-file-word"></i> Word File (.docx) Converter
+                    </button>
+                    <button id="tabTextBtn" onclick="switchHeroTab('text')"
+                        class="py-3.5 px-4 text-sm font-semibold border-b-2 border-transparent text-slate-500 dark:text-slate-400 hover:text-navy dark:hover:text-white flex items-center gap-2 whitespace-nowrap transition">
+                        <i class="fa-solid fa-arrow-right-arrow-left"></i> Quick Live Text Converter
+                    </button>
+                </div>
+
+                <!-- TAB 1: .DOCX CONVERTER -->
+                <div id="tabDocxContent" class="p-6 sm:p-8 space-y-6">
+                    <div id="docxDropZone"
+                        class="relative border-2 border-dashed border-navy/25 dark:border-slate-700 rounded-2xl p-8 sm:p-10 text-center transition hover:border-emerald cursor-pointer bg-softbg dark:bg-slate-950/40">
+                        <input id="docxFileInput" type="file" accept=".docx" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
+                        <div class="w-16 h-16 mx-auto rounded-2xl bg-navy/10 dark:bg-navy-light/30 text-navy dark:text-emerald flex items-center justify-center text-2xl mb-4">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-navy dark:text-white">Drag &amp; drop your .docx file here</h3>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">or <span class="text-emerald-teal dark:text-emerald font-semibold underline">click to browse</span> from your computer or phone</p>
+                        <p id="selectedFileName" class="mt-3 text-sm font-semibold text-emerald-teal dark:text-emerald hidden"></p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 bg-slate-50 dark:bg-slate-800/40 p-4 rounded-xl border border-slate-200 dark:border-slate-800">
+                        <label class="flex items-start gap-2.5 text-sm cursor-pointer">
+                            <input id="optProtectEnglish" type="checkbox" checked class="mt-1 rounded accent-emerald focus:ring-emerald">
+                            <span>
+                                <strong class="block text-navy dark:text-slate-100">Protect English Words &amp; Numbers</strong>
+                                <span class="text-xs text-slate-500 dark:text-slate-400">2026, RPSC, Ref. No. stay intact</span>
+                            </span>
+                        </label>
+                        <label class="flex items-start gap-2.5 text-sm cursor-pointer">
+                            <input id="optConvertHeaders" type="checkbox" checked class="mt-1 rounded accent-emerald focus:ring-emerald">
+                            <span>
+                                <strong class="block text-navy dark:text-slate-100">Headers &amp; Footers</strong>
+                                <span class="text-xs text-slate-500 dark:text-slate-400">Convert header*.xml &amp; footer*.xml</span>
+                            </span>
+                        </label>
+                        <div class="flex flex-col justify-center">
+                            <label for="optTargetFont" class="text-xs font-semibold text-navy dark:text-slate-300 mb-1">Target Font Name in Word</label>
+                            <select id="optTargetFont" class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 text-sm text-charcoal dark:text-slate-100 outline-none focus:border-emerald focus:ring-2 focus:ring-emerald/30">
+                                <option value="DevLys 010" selected>DevLys 010 (Standard)</option>
+                                <option value="Kruti Dev 010">Kruti Dev 010</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-3">
+                        <button id="convertDocxBtn" disabled
+                            class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-semibold text-white bg-emerald hover:bg-emerald-teal disabled:opacity-50 disabled:cursor-not-allowed shadow-sm transition">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> Convert to DevLys 010 (.docx)
+                        </button>
+                        <button id="resetDocxBtn" class="hidden px-5 py-3 rounded-xl text-sm font-semibold border border-slate-300 dark:border-slate-700 text-charcoal dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                            Reset
+                        </button>
+                    </div>
+
+                    <div id="docxStatusBox" class="hidden rounded-xl p-4 border text-sm space-y-1"></div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
+                        <div class="bg-emerald-soft dark:bg-emerald/10 border border-emerald/25 rounded-xl p-3 text-center">
+                            <span class="block text-xs font-bold text-navy dark:text-emerald">मॉड्यूल / ऑनबोर्डिंग</span>
+                            <span class="text-[11px] text-emerald-teal dark:text-slate-300 font-medium">Fixed ॉ (vkW / kW)</span>
+                        </div>
+                        <div class="bg-emerald-soft dark:bg-emerald/10 border border-emerald/25 rounded-xl p-3 text-center">
+                            <span class="block text-xs font-bold text-navy dark:text-emerald">प्र, क्र, श्र, र्</span>
+                            <span class="text-[11px] text-emerald-teal dark:text-slate-300 font-medium">Fixed Paden &amp; Reph</span>
+                        </div>
+                        <div class="bg-emerald-soft dark:bg-emerald/10 border border-emerald/25 rounded-xl p-3 text-center">
+                            <span class="block text-xs font-bold text-navy dark:text-emerald">राज्य, मण्डल, संदर्भ</span>
+                            <span class="text-[11px] text-emerald-teal dark:text-slate-300 font-medium">Fixed Half-Letters</span>
+                        </div>
+                        <div class="bg-emerald-soft dark:bg-emerald/10 border border-emerald/25 rounded-xl p-3 text-center">
+                            <span class="block text-xs font-bold text-navy dark:text-emerald">Tables &amp; Header</span>
+                            <span class="text-[11px] text-emerald-teal dark:text-slate-300 font-medium">100% Safe</span>
+                        </div>
+                    </div>
+
+                    <p class="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-2">
+                        <i class="fa-solid fa-lock text-emerald"></i>
+                        <strong>100% Private &amp; Client-Side:</strong> Your Word document is processed strictly inside your browser using JSZip. It is never uploaded to any server.
+                    </p>
+                </div>
+
+                <!-- TAB 2: QUICK LIVE TEXT CONVERTER -->
+                <div id="tabTextContent" class="hidden p-6 sm:p-8 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold bg-navy/10 dark:bg-navy-light/30 text-navy dark:text-emerald">
+                            Unicode Hindi → DevLys 010 / Kruti Dev 010
+                        </span>
+                        <button onclick="clearLiveText()" class="text-xs font-semibold text-navy dark:text-emerald hover:underline flex items-center gap-1">
+                            <i class="fa-solid fa-trash-can"></i> Clear Both
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="space-y-1.5">
+                            <label class="text-xs font-semibold text-navy dark:text-slate-300">Input Text (Unicode Hindi — Mangal/Nirmala)</label>
+                            <textarea id="liveInputText" rows="7" placeholder="उदाहरण: राजस्थान राज्य पाठ्यपुस्तक मण्डल, HRMS मॉड्यूल की ऑनबोर्डिंग, दिनांक 23 अप्रैल 2026।"
+                                class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 p-3.5 text-sm outline-none focus:border-emerald focus:ring-2 focus:ring-emerald/25 resize-y"></textarea>
+                        </div>
+                        <div class="space-y-1.5">
+                            <div class="flex items-center justify-between">
+                                <label class="text-xs font-semibold text-navy dark:text-slate-300">Output Text (DevLys 010 Encoding)</label>
+                                <button onclick="copyTextById('liveOutputText')" class="text-xs font-semibold text-emerald-teal dark:text-emerald hover:underline flex items-center gap-1">
+                                    <i class="fa-regular fa-copy"></i> Copy Output
+                                </button>
+                            </div>
+                            <textarea id="liveOutputText" rows="7" readonly placeholder="Converted output will appear here..."
+                                class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 p-3.5 text-sm outline-none resize-y font-mono"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap gap-3">
+                        <button onclick="runLiveTextConvert()" class="px-5 py-2.5 rounded-xl bg-emerald hover:bg-emerald-teal text-white text-sm font-semibold transition">Convert Now →</button>
+                        <button onclick="copyTextById('liveOutputText')" class="px-5 py-2.5 rounded-xl bg-navy hover:bg-navy-light text-white text-sm font-semibold transition">Copy Output</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Sidebar Ad Slot & Highlights -->
+            <aside class="xl:col-span-3 space-y-6">
+                <div class="ad-slot rounded-2xl p-4 text-center flex flex-col items-center justify-center min-h-[260px]">
+                    <span class="text-[10px] font-semibold uppercase tracking-widest text-navy dark:text-emerald mb-1">Advertisement Space (300×250)</span>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Place your Google AdSense Display Rectangle ad code here for high desktop RPM.</p>
+                </div>
+
+                <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 space-y-3 shadow-sm">
+                    <h3 class="font-bold text-sm text-navy dark:text-white flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald"></span> Quick Highlights
+                    </h3>
+                    <ul class="space-y-2.5 text-xs text-charcoal dark:text-slate-300">
+                        <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-emerald mt-0.5"></i><span><strong>Zero Double Work:</strong> No need to re-format Word tables, bold headings, or margins.</span></li>
+                        <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-emerald mt-0.5"></i><span><strong>Smart English Protection:</strong> Numbers (2026), dates &amp; acronyms like RPSC stay intact.</span></li>
+                        <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-emerald mt-0.5"></i><span><strong>Font Tip:</strong> Ensure <strong>DevLys 010</strong> font is installed on your PC to view converted text properly.</span></li>
+                    </ul>
+                </div>
+            </aside>
+        </section>
+
+        <!-- AdSense Slot 2 -->
+        <div class="ad-slot rounded-xl p-3 text-center flex flex-col items-center justify-center min-h-[90px]">
+            <span class="text-[10px] font-semibold uppercase tracking-widest text-navy dark:text-emerald mb-0.5">Advertisement Space (In-Feed Responsive Banner)</span>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Paste your Google AdSense In-Article / Multiplex ad code here.</p>
+        </div>
+
+        <!-- ALL-IN-ONE UTILITY SUITE (15 SEPARATE TOOLS) -->
+        <section id="tools-hub" class="space-y-6">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-teal dark:text-emerald">Complete Utility Suite</span>
+                    <h2 class="text-2xl font-extrabold text-navy dark:text-white tracking-tight mt-0.5">All-in-One Office &amp; Exam Tools</h2>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">Fast, free, browser-based utility tools built for daily office &amp; exam form workflows.</p>
+                </div>
+
+                <div class="flex flex-wrap gap-2" id="categoryPills">
+                    <button data-cat="all" onclick="setCategory('all')" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-navy text-white transition">All Tools</button>
+                    <button data-cat="hindi" onclick="setCategory('hindi')" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-charcoal dark:text-slate-300 hover:border-emerald transition">Hindi Fonts</button>
+                    <button data-cat="image" onclick="setCategory('image')" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-charcoal dark:text-slate-300 hover:border-emerald transition">Image &amp; Forms</button>
+                    <button data-cat="pdf" onclick="setCategory('pdf')" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-charcoal dark:text-slate-300 hover:border-emerald transition">PDF Tools</button>
+                    <button data-cat="utility" onclick="setCategory('utility')" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-charcoal dark:text-slate-300 hover:border-emerald transition">Office &amp; Utility</button>
+                </div>
+            </div>
+
+            <div class="sm:hidden relative">
+                <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                <input id="mobileSearchInput" type="text" placeholder="Search tools..."
+                    class="w-full pl-8 pr-3 py-2 text-sm rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 outline-none focus:border-emerald">
+            </div>
+
+            <div id="toolsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+        </section>
+
+        <!-- SEO & FAQ Section -->
+        <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-10 space-y-8 shadow-sm">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+                <div class="space-y-4">
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-navy dark:text-white">How It Works: Unicode to DevLys 010 (.docx)</h2>
+                    <ol class="space-y-3 text-sm text-charcoal dark:text-slate-300 list-decimal list-inside">
+                        <li>Prepare your official letter or document in MS Word using <strong>Unicode Hindi</strong> (Mangal or Nirmala UI font) with all tables, bold headings, and alignment completed.</li>
+                        <li>Upload your <strong>.docx</strong> file in the converter box above.</li>
+                        <li>Keep <strong>"Protect English Words &amp; Numbers"</strong> checked so dates (2026), reference numbers, and English acronyms like RPSC remain unaffected.</li>
+                        <li>Click <strong>"Convert to DevLys 010 (.docx)"</strong> and your ready-to-print Word file downloads automatically.</li>
+                    </ol>
+                </div>
+
+                <div class="space-y-4">
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-navy dark:text-white">Frequently Asked Questions (FAQ)</h2>
+                    <div class="space-y-2" id="faqAccordion">
+                        <div class="border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+                            <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-4 text-left text-sm font-semibold text-navy dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/50">
+                                <span>Does this tool keep my Word tables and bold formatting?</span>
+                                <i class="fa-solid fa-chevron-down text-xs text-emerald transition-transform"></i>
+                            </button>
+                            <div class="hidden px-4 pb-4 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                                Yes! Our tool parses the internal XML structure of your .docx file (document.xml, header*.xml, footer*.xml) and replaces only the Devanagari Unicode text runs. Tables, borders, bold, italic, underline, font sizes, margins, and alignment remain intact.
+                            </div>
+                        </div>
+                        <div class="border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+                            <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-4 text-left text-sm font-semibold text-navy dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/50">
+                                <span>Is it safe for confidential government office letters?</span>
+                                <i class="fa-solid fa-chevron-down text-xs text-emerald transition-transform"></i>
+                            </button>
+                            <div class="hidden px-4 pb-4 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                                100% safe. Every tool on OfficeTools Pro executes locally inside your web browser using JavaScript and JSZip. No file or text is ever sent to or stored on any external server.
+                            </div>
+                        </div>
+                        <div class="border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+                            <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-4 text-left text-sm font-semibold text-navy dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/50">
+                                <span>Will DevLys 010 look correct when I open the file?</span>
+                                <i class="fa-solid fa-chevron-down text-xs text-emerald transition-transform"></i>
+                            </button>
+                            <div class="hidden px-4 pb-4 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                                Make sure the <strong>DevLys 010</strong> (or <strong>Kruti Dev 010</strong>) font is installed on your Windows/Mac computer so MS Word can render the converted Hindi characters properly.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-charcoal text-slate-300 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+            <p>© <span id="yearNow"></span> <strong class="text-white">OfficeTools Pro</strong>. All rights reserved. Built for speed, privacy &amp; productivity.</p>
+            <div class="flex flex-wrap items-center gap-5">
+                <a href="#" onclick="showToast('About Us page placeholder.'); return false;" class="hover:text-emerald transition">About</a>
+                <a href="#" onclick="showToast('Privacy Policy: 100% client-side processing.'); return false;" class="hover:text-emerald transition">Privacy Policy</a>
+                <a href="#" onclick="showToast('Terms of Use placeholder.'); return false;" class="hover:text-emerald transition">Terms</a>
+                <a href="#" onclick="showToast('Contact Us placeholder.'); return false;" class="hover:text-emerald transition">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Universal Tool Modal -->
+    <div id="toolModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-dark/65 backdrop-blur-sm">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl">
+            <div class="sticky top-0 bg-white dark:bg-slate-900 px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between z-10">
+                <h3 id="modalTitle" class="text-lg font-bold text-navy dark:text-white flex items-center gap-2">Tool</h3>
+                <button onclick="closeToolModal()" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-charcoal dark:text-slate-300 hover:bg-navy hover:text-white transition flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="modalBody" class="p-6 space-y-5"></div>
+        </div>
     </div>
 
-    <div id="toolsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-      <!-- 1 -->
-      <a href="tools/unicode-to-devlys.html" class="tool-card bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:shadow-md hover:border-emerald transition block" data-cat="font">
-        <div class="flex justify-between items-start mb-3">
-          <div class="w-10 h-10 rounded-xl bg-navy text-white flex items-center justify-center font-bold">W</div>
-          <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-soft text-emerald-teal">LIVE</span>
-        </div>
-        <h3 class="font-bold text-navy">Unicode ↔ Devlys 010 (.docx)</h3>
-        <p class="text-xs text-slate-500 mt-1">Preserve Word formatting, tables, bold, English words &amp; numbers.</p>
-        <span class="inline-block mt-4 text-xs font-semibold text-emerald-teal">Open Tool →</span>
-      </a>
-      <!-- 2 -->
-      <div class="tool-card bg-white rounded-2xl border border-slate-200 p-5 shadow-sm" data-cat="image">
-        <div class="flex justify-between items-start mb-3">
-          <div class="w-10 h-10 rounded-xl bg-emerald text-white flex items-center justify-center font-bold">KB</div>
-          <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-soft text-emerald-teal">LIVE</span>
-        </div>
-        <h3 class="font-bold text-navy">Exact KB Image Resizer</h3>
-        <p class="text-xs text-slate-500 mt-1">Compress JPG/PNG to 20KB, 50KB, or 100KB for exam forms.</p>
-      </div>
-      <!-- 3 -->
-      <div class="tool-card bg-white rounded-2xl border border-slate-200 p-5 shadow-sm" data-cat="image">
-        <div class="flex justify-between items-start mb-3">
-          <div class="w-10 h-10 rounded-xl bg-navy-light text-white flex items-center justify-center font-bold">ID</div>
-          <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-soft text-emerald-teal">LIVE</span>
-        </div>
-        <h3 class="font-bold text-navy">Photo + Name &amp; Date Maker</h3>
-        <p class="text-xs text-slate-500 mt-1">Add crisp Name &amp; Date strip under passport photo for SSC/RPSC/UPSC.</p>
-      </div>
-      <!-- 4 -->
-      <div class="tool-card bg-white rounded-2xl border border-slate-200 p-5 shadow-sm" data-cat="utility">
-        <div class="flex justify-between items-start mb-3">
-          <div class="w-10 h-10 rounded-xl bg-emerald-teal text-white flex items-center justify-center font-bold">AGE</div>
-          <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-soft text-emerald-teal">LIVE</span>
-        </div>
-        <h3 class="font-bold text-navy">Exact Age Calculator</h3>
-        <p class="text-xs text-slate-500 mt-1">Calculate exact Years, Months &amp; Days as of any exam cut-off date.</p>
-      </div>
-      <!-- 5 -->
-      <div class="tool-card bg-white rounded-2xl border border-slate-200 p-5 shadow-sm" data-cat="utility">
-        <div class="flex justify-between items-start mb-3">
-          <div class="w-10 h-10 rounded-xl bg-navy text-white flex items-center justify-center font-bold">A</div>
-          <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-soft text-emerald-teal">LIVE</span>
-        </div>
-        <h3 class="font-bold text-navy">Word Counter &amp; Case Converter</h3>
-        <p class="text-xs text-slate-500 mt-1">Count words/characters and convert UPPERCASE, lowercase, or Title Case.</p>
-      </div>
-      <!-- 6 -->
-      <div class="tool-card bg-white rounded-2xl border border-slate-200 p-5 shadow-sm" data-cat="utility">
-        <div class="flex justify-between items-start mb-3">
-          <div class="w-10 h-10 rounded-xl bg-charcoal text-white flex items-center justify-center font-bold">QR</div>
-          <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-soft text-emerald-teal">LIVE</span>
-        </div>
-        <h3 class="font-bold text-navy">QR Code Generator</h3>
-        <p class="text-xs text-slate-500 mt-1">Create instant QR codes for UPI links, websites, Wi-Fi, or text.</p>
-      </div>
-      <!-- 7-15 Coming Soon -->
-      <div class="tool-card bg-white/80 rounded-2xl border border-dashed border-slate-300 p-5" data-cat="font">
-        <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-500">SOON</span>
-        <h3 class="font-bold text-navy mt-3">Unicode ↔ KrutiDev 010</h3>
-        <p class="text-xs text-slate-500 mt-1">Convert Hindi text &amp; Word documents for UP, MP, Bihar &amp; typing tests.</p>
-      </div>
-      <div class="tool-card bg-white/80 rounded-2xl border border-dashed border-slate-300 p-5" data-cat="font">
-        <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-500">SOON</span>
-        <h3 class="font-bold text-navy mt-3">Chanakya ↔ Unicode Converter</h3>
-        <p class="text-xs text-slate-500 mt-1">Fast converter for DTP, printing press &amp; newspaper layouts.</p>
-      </div>
-      <div class="tool-card bg-white/80 rounded-2xl border border-dashed border-slate-300 p-5" data-cat="pdf">
-        <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-500">SOON</span>
-        <h3 class="font-bold text-navy mt-3">Merge PDF Files</h3>
-        <p class="text-xs text-slate-500 mt-1">Combine multiple PDF documents into one single ordered PDF.</p>
-      </div>
-      <div class="tool-card bg-white/80 rounded-2xl border border-dashed border-slate-300 p-5" data-cat="pdf">
-        <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-500">SOON</span>
-        <h3 class="font-bold text-navy mt-3">Split / Extract PDF</h3>
-        <p class="text-xs text-slate-500 mt-1">Extract specific pages or split large PDF files instantly.</p>
-      </div>
-      <div class="tool-card bg-white/80 rounded-2xl border border-dashed border-slate-300 p-5" data-cat="pdf">
-        <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-500">SOON</span>
-        <h3 class="font-bold text-navy mt-3">Compress PDF (100KB)</h3>
-        <p class="text-xs text-slate-500 mt-1">Reduce PDF size without losing text readability for online portals.</p>
-      </div>
-      <div class="tool-card bg-white/80 rounded-2xl border border-dashed border-slate-300 p-5" data-cat="pdf">
-        <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-500">SOON</span>
-        <h3 class="font-bold text-navy mt-3">JPG / PNG to PDF</h3>
-        <p class="text-xs text-slate-500 mt-1">Convert photos and scanned documents into a clean A4 PDF.</p>
-      </div>
-      <div class="tool-card bg-white/80 rounded-2xl border border-dashed border-slate-300 p-5" data-cat="image">
-        <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-500">SOON</span>
-        <h3 class="font-bold text-navy mt-3">Passport Photo A4 Sheet</h3>
-        <p class="text-xs text-slate-500 mt-1">Create 8 or 12 ready-to-print passport photos on a single A4 sheet.</p>
-      </div>
-      <div class="tool-card bg-white/80 rounded-2xl border border-dashed border-slate-300 p-5" data-cat="utility">
-        <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-500">SOON</span>
-        <h3 class="font-bold text-navy mt-3">Document Scanner (Camera)</h3>
-        <p class="text-xs text-slate-500 mt-1">Capture photos with phone camera &amp; apply B&amp;W / Magic Color filter.</p>
-      </div>
-      <div class="tool-card bg-white/80 rounded-2xl border border-dashed border-slate-300 p-5" data-cat="utility">
-        <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-500">SOON</span>
-        <h3 class="font-bold text-navy mt-3">Image to Text (OCR)</h3>
-        <p class="text-xs text-slate-500 mt-1">Extract Hindi &amp; English text from scanned images or screenshots.</p>
-      </div>
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-navy text-white px-4 py-3 rounded-xl shadow-xl text-sm font-medium flex items-center gap-2.5 border border-emerald/40">
+        <i class="fa-solid fa-circle-info text-emerald"></i>
+        <span id="toastMsg">Notification</span>
     </div>
-  </main>
 
-  <footer class="bg-charcoal text-slate-300 mt-12 py-6 text-center text-xs">
-    © 2026 <strong class="text-white">OfficeToolsPro</strong>. All rights reserved.
-  </footer>
+    <!-- Modular JS Files -->
+    <script src="js/devlys-engine.js"></script>
+    <script src="js/docx-processor.js"></script>
+    <script>
+        document.getElementById('yearNow').textContent = new Date().getFullYear();
 
-  <script>
-    let activeCat = 'all';
-    function setCategory(cat, btn) {
-      activeCat = cat;
-      document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      filterTools();
-    }
-    function filterTools() {
-      const q = document.getElementById('toolSearch').value.toLowerCase();
-      document.querySelectorAll('.tool-card').forEach(card => {
-        const matchCat = activeCat === 'all' || card.dataset.cat === activeCat;
-        card.style.display = (matchCat && card.innerText.toLowerCase().includes(q)) ? '' : 'none';
-      });
-    }
-  </script>
+        // Dark Mode
+        const themeToggle = document.getElementById('themeToggle');
+        if (localStorage.getItem('otp_theme') === 'dark') document.documentElement.classList.add('dark');
+        themeToggle.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+            localStorage.setItem('otp_theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+        });
+
+        // Toast & Clipboard
+        let toastTimer = null;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').textContent = msg;
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.add('hidden'), 3200);
+        }
+        function copyTextById(id) {
+            const el = document.getElementById(id);
+            if (!el || !el.value) return showToast('Nothing to copy yet.');
+            el.select();
+            document.execCommand('copy');
+            showToast('Copied to clipboard!');
+        }
+        function toggleFaq(btn) {
+            btn.nextElementSibling.classList.toggle('hidden');
+            btn.querySelector('i').classList.toggle('rotate-180');
+        }
+
+        // Hero Tabs
+        function switchHeroTab(tab) {
+            const docxBtn = document.getElementById('tabDocxBtn');
+            const textBtn = document.getElementById('tabTextBtn');
+            const docxContent = document.getElementById('tabDocxContent');
+            const textContent = document.getElementById('tabTextContent');
+            if (tab === 'docx') {
+                docxBtn.className = 'py-3.5 px-4 text-sm font-semibold border-b-2 border-emerald text-navy dark:text-emerald flex items-center gap-2 whitespace-nowrap transition';
+                textBtn.className = 'py-3.5 px-4 text-sm font-semibold border-b-2 border-transparent text-slate-500 dark:text-slate-400 hover:text-navy dark:hover:text-white flex items-center gap-2 whitespace-nowrap transition';
+                docxContent.classList.remove('hidden');
+                textContent.classList.add('hidden');
+            } else {
+                textBtn.className = 'py-3.5 px-4 text-sm font-semibold border-b-2 border-emerald text-navy dark:text-emerald flex items-center gap-2 whitespace-nowrap transition';
+                docxBtn.className = 'py-3.5 px-4 text-sm font-semibold border-b-2 border-transparent text-slate-500 dark:text-slate-400 hover:text-navy dark:hover:text-white flex items-center gap-2 whitespace-nowrap transition';
+                textContent.classList.remove('hidden');
+                docxContent.classList.add('hidden');
+            }
+        }
+
+        // Live Text Converter
+        function runLiveTextConvert() {
+            const val = document.getElementById('liveInputText').value;
+            const parts = splitHindiAndEnglish(val);
+            document.getElementById('liveOutputText').value = parts.map(p => p.isHindi ? unicodeToDevlys010(p.text) : p.text).join('');
+        }
+        document.getElementById('liveInputText').addEventListener('input', runLiveTextConvert);
+        function clearLiveText() {
+            document.getElementById('liveInputText').value = '';
+            document.getElementById('liveOutputText').value = '';
+        }
+
+        // .DOCX File UI Binding
+        const dropZone = document.getElementById('docxDropZone');
+        const fileInput = document.getElementById('docxFileInput');
+        const selectedFileNameEl = document.getElementById('selectedFileName');
+        const convertBtn = document.getElementById('convertDocxBtn');
+        const resetBtn = document.getElementById('resetDocxBtn');
+        const statusBox = document.getElementById('docxStatusBox');
+        let activeDocxFile = null;
+
+        function setSelectedFile(file) {
+            if (!file) return;
+            if (!file.name.toLowerCase().endsWith('.docx')) return showToast('Please select a valid MS Word (.docx) file.');
+            activeDocxFile = file;
+            selectedFileNameEl.innerHTML = `<i class="fa-solid fa-file-word mr-1"></i> ${file.name} (${(file.size / 1024).toFixed(1)} KB)`;
+            selectedFileNameEl.classList.remove('hidden');
+            convertBtn.disabled = false;
+            resetBtn.classList.remove('hidden');
+            statusBox.classList.add('hidden');
+        }
+
+        fileInput.addEventListener('change', (e) => setSelectedFile(e.target.files[0]));
+        ['dragover', 'dragenter'].forEach(ev => dropZone.addEventListener(ev, (e) => { e.preventDefault(); dropZone.classList.add('drop-zone-active'); }));
+        ['dragleave', 'drop'].forEach(ev => dropZone.addEventListener(ev, (e) => { e.preventDefault(); dropZone.classList.remove('drop-zone-active'); }));
+        dropZone.addEventListener('drop', (e) => { if (e.dataTransfer.files.length) setSelectedFile(e.dataTransfer.files[0]); });
+
+        resetBtn.addEventListener('click', () => {
+            activeDocxFile = null; fileInput.value = '';
+            selectedFileNameEl.classList.add('hidden');
+            convertBtn.disabled = true; resetBtn.classList.add('hidden'); statusBox.classList.add('hidden');
+        });
+
+        convertBtn.addEventListener('click', async () => {
+            if (!activeDocxFile) return;
+            convertBtn.disabled = true;
+            convertBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Converting...`;
+            try {
+                const res = await convertDocxDocument(activeDocxFile, {
+                    protectEnglish: document.getElementById('optProtectEnglish').checked,
+                    convertHeaders: document.getElementById('optConvertHeaders').checked,
+                    targetFont: document.getElementById('optTargetFont').value
+                });
+                statusBox.className = 'rounded-xl p-4 border text-sm space-y-1 bg-emerald-soft dark:bg-emerald/15 border-emerald text-navy dark:text-emerald-soft';
+                statusBox.innerHTML = `
+                    <div class="font-bold flex items-center gap-2 text-emerald-teal dark:text-emerald"><i class="fa-solid fa-circle-check"></i> Conversion Complete &amp; Downloaded!</div>
+                    <p class="text-xs opacity-90">Saved <strong>${res.outName}</strong> — Processed <strong>${res.modifiedFiles}</strong> XML part(s), converted <strong>${res.convertedRunsCount}</strong> Hindi runs (~<strong>${res.convertedWordsCount}</strong> words) to <strong>${res.targetFont}</strong>.</p>
+                `;
+                statusBox.classList.remove('hidden');
+                showToast(`Downloaded ${res.outName}`);
+            } catch (err) {
+                console.error(err);
+                statusBox.className = 'rounded-xl p-4 border text-sm bg-red-50 dark:bg-red-950/40 border-red-300 dark:border-red-800 text-red-700 dark:text-red-200';
+                statusBox.innerHTML = `<strong>Error:</strong> Could not process this .docx file. Make sure it is not password-protected or corrupted.`;
+                statusBox.classList.remove('hidden');
+            } finally {
+                convertBtn.disabled = false;
+                convertBtn.innerHTML = `<i class="fa-solid fa-wand-magic-sparkles"></i> Convert to DevLys 010 (.docx)`;
+            }
+        });
+
+        // All 15 Tools Catalog
+        const TOOLS = [
+            { id: 'u2d', title: 'Unicode ↔ Devlys 010 (.docx)', desc: 'Preserve Word formatting, tables, bold, English words & numbers.', cat: 'hindi', icon: 'fa-file-word', color: 'from-navy to-navy-light', live: true, url: 'tools/unicode-to-devlys.html' },
+            { id: 'kb-resizer', title: 'Exact KB Image Resizer', desc: 'Compress JPG/PNG to exact target size like 20KB, 50KB, or 100KB for exam forms.', cat: 'image', icon: 'fa-compress', color: 'from-emerald to-emerald-teal', live: true },
+            { id: 'photo-date', title: 'Photo + Name & Date Maker', desc: 'Add crisp Name & Date strip under passport photo for SSC/RPSC/UPSC forms.', cat: 'image', icon: 'fa-id-badge', color: 'from-navy to-emerald-teal', live: true },
+            { id: 'age-calc', title: 'Exact Age Calculator', desc: 'Calculate exact Years, Months & Days as of any exam cut-off date.', cat: 'utility', icon: 'fa-calendar-days', color: 'from-navy-light to-navy', live: true },
+            { id: 'word-count', title: 'Word Counter & Case Converter', desc: 'Count words/characters and convert UPPERCASE, lowercase, or Title Case.', cat: 'utility', icon: 'fa-font', color: 'from-emerald-teal to-emerald', live: true },
+            { id: 'qr-gen', title: 'QR Code Generator', desc: 'Create instant QR codes for UPI links, websites, Wi-Fi, or text.', cat: 'utility', icon: 'fa-qrcode', color: 'from-charcoal to-navy', live: true },
+            // 9 Separate Upcoming Tools
+            { id: 'krutidev', title: 'Unicode ↔ KrutiDev 010', desc: 'Convert Hindi text & Word documents for UP, MP, Bihar & typing tests.', cat: 'hindi', icon: 'fa-language', color: 'from-navy/80 to-navy-light/80', live: false },
+            { id: 'chanakya', title: 'Chanakya ↔ Unicode Converter', desc: 'Fast converter for DTP, printing press & newspaper layouts.', cat: 'hindi', icon: 'fa-newspaper', color: 'from-navy/80 to-emerald-teal/80', live: false },
+            { id: 'pdf-merge', title: 'Merge PDF Files', desc: 'Combine multiple PDF documents into one single ordered PDF.', cat: 'pdf', icon: 'fa-object-group', color: 'from-navy/80 to-navy-light/80', live: false },
+            { id: 'pdf-split', title: 'Split / Extract PDF', desc: 'Extract specific pages or split large PDF files instantly.', cat: 'pdf', icon: 'fa-scissors', color: 'from-emerald-teal/80 to-navy/80', live: false },
+            { id: 'pdf-compress', title: 'Compress PDF (100KB)', desc: 'Reduce PDF size without losing text readability for online portals.', cat: 'pdf', icon: 'fa-file-zipper', color: 'from-emerald-teal/80 to-navy/80', live: false },
+            { id: 'img-to-pdf', title: 'JPG / PNG to PDF', desc: 'Convert photos and scanned documents into a clean A4 PDF.', cat: 'pdf', icon: 'fa-file-image', color: 'from-navy-light/80 to-emerald/80', live: false },
+            { id: 'passport-sheet', title: 'Passport Photo A4 Sheet', desc: 'Create 8 or 12 ready-to-print passport photos on a single A4 sheet.', cat: 'image', icon: 'fa-table-cells', color: 'from-emerald/80 to-navy/80', live: false },
+            { id: 'doc-scanner', title: 'Document Scanner (Camera)', desc: 'Capture photos with phone camera & apply B&W / Magic Color filter.', cat: 'utility', icon: 'fa-camera', color: 'from-navy/80 to-emerald/80', live: false },
+            { id: 'ocr', title: 'Image to Text (OCR)', desc: 'Extract Hindi & English text from scanned images or screenshots.', cat: 'utility', icon: 'fa-eye', color: 'from-navy-light/80 to-emerald/80', live: false },
+        ];
+
+        let currentCat = 'all', searchQuery = '';
+
+        function renderTools() {
+            const grid = document.getElementById('toolsGrid');
+            const filtered = TOOLS.filter(t => {
+                const matchCat = currentCat === 'all' || t.cat === currentCat;
+                const q = searchQuery.toLowerCase();
+                return matchCat && (!q || t.title.toLowerCase().includes(q) || t.desc.toLowerCase().includes(q) || t.cat.includes(q));
+            });
+            if (!filtered.length) {
+                grid.innerHTML = `<div class="col-span-full text-center py-12 text-slate-500 dark:text-slate-400">No tools found matching "${searchQuery}".</div>`;
+                return;
+            }
+            grid.innerHTML = filtered.map(t => `
+                <div onclick="handleToolClick('${t.id}')"
+                    class="group cursor-pointer bg-white dark:bg-slate-900 rounded-2xl border ${t.live ? 'border-slate-200 dark:border-slate-800 hover:border-emerald' : 'border-dashed border-slate-300 dark:border-slate-700'} p-5 hover:shadow-lg transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-start justify-between gap-2 mb-3">
+                            <div class="w-11 h-11 rounded-xl bg-gradient-to-br ${t.color} text-white flex items-center justify-center text-lg shadow-sm group-hover:scale-105 transition">
+                                <i class="fa-solid ${t.icon}"></i>
+                            </div>
+                            ${t.live
+                                ? `<span class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full bg-emerald-soft text-emerald-teal dark:bg-emerald/20 dark:text-emerald">Live</span>`
+                                : `<span class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400">Soon</span>`
+                            }
+                        </div>
+                        <h3 class="font-bold text-navy dark:text-white text-sm sm:text-base group-hover:text-emerald-teal dark:group-hover:text-emerald transition">${t.title}</h3>
+                        <p class="mt-1.5 text-xs text-slate-500 dark:text-slate-400 leading-relaxed">${t.desc}</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-semibold ${t.live ? 'text-emerald-teal dark:text-emerald' : 'text-slate-400'}">
+                        <span>${t.live ? 'Open Tool' : 'Roadmap Preview'}</span>
+                        <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function setCategory(cat) {
+            currentCat = cat;
+            document.querySelectorAll('.cat-pill').forEach(btn => {
+                btn.className = btn.dataset.cat === cat
+                    ? 'cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-navy text-white transition'
+                    : 'cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-charcoal dark:text-slate-300 hover:border-emerald transition';
+            });
+            renderTools();
+        }
+        document.getElementById('navSearchInput').addEventListener('input', (e) => { searchQuery = e.target.value; renderTools(); });
+        document.getElementById('mobileSearchInput').addEventListener('input', (e) => { searchQuery = e.target.value; renderTools(); });
+
+        // Modal Tools Logic
+        function handleToolClick(id) {
+            const tool = TOOLS.find(t => t.id === id);
+            if (!tool) return;
+            if (tool.id === 'u2d') { document.getElementById('hero-converter').scrollIntoView({ behavior: 'smooth' }); return; }
+            if (!tool.live) { showToast(`${tool.title} is coming soon!`); return; }
+
+            const modal = document.getElementById('toolModal');
+            document.getElementById('modalTitle').innerHTML = `<i class="fa-solid ${tool.icon} text-emerald"></i> ${tool.title}`;
+            const body = document.getElementById('modalBody');
+
+            if (id === 'kb-resizer') {
+                body.innerHTML = `
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Upload any JPG or PNG image and set your target file size (20KB, 50KB, 100KB).</p>
+                    <input id="kbFileInput" type="file" accept="image/*" class="w-full text-sm file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-emerald-soft file:text-emerald-teal">
+                    <div class="flex flex-wrap items-center gap-3">
+                        <label class="text-sm font-semibold text-navy dark:text-slate-200">Target Size (KB):</label>
+                        <input id="kbTarget" type="number" value="50" min="5" max="2000" class="w-28 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-1.5 text-sm">
+                        <div class="flex gap-1.5">
+                            <button onclick="document.getElementById('kbTarget').value=20" class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 text-xs font-semibold">20KB</button>
+                            <button onclick="document.getElementById('kbTarget').value=50" class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 text-xs font-semibold">50KB</button>
+                            <button onclick="document.getElementById('kbTarget').value=100" class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 text-xs font-semibold">100KB</button>
+                        </div>
+                    </div>
+                    <button onclick="runKbResize()" class="px-5 py-2.5 rounded-xl bg-emerald text-white text-sm font-semibold hover:bg-emerald-teal">Resize &amp; Preview</button>
+                    <div id="kbResult" class="hidden space-y-3 pt-3 border-t border-slate-200 dark:border-slate-800"></div>
+                `;
+            } else if (id === 'photo-date') {
+                body.innerHTML = `
+                    <input id="pdFileInput" type="file" accept="image/*" class="w-full text-sm file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-emerald-soft file:text-emerald-teal">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <input id="pdName" type="text" placeholder="Full Name (e.g. RAHUL SHARMA)" class="rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-sm">
+                        <input id="pdDate" type="text" placeholder="Date (e.g. 30-12-2026)" class="rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-sm">
+                    </div>
+                    <button onclick="runPhotoDate()" class="px-5 py-2.5 rounded-xl bg-emerald text-white text-sm font-semibold hover:bg-emerald-teal">Generate Photo</button>
+                    <div id="pdResult" class="hidden space-y-3 text-center pt-3 border-t border-slate-200 dark:border-slate-800"></div>
+                `;
+            } else if (id === 'age-calc') {
+                const today = new Date().toISOString().split('T')[0];
+                body.innerHTML = `
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div><label class="text-xs font-semibold text-navy dark:text-slate-300 block mb-1">Date of Birth</label><input id="ageDob" type="date" class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-sm"></div>
+                        <div><label class="text-xs font-semibold text-navy dark:text-slate-300 block mb-1">Age As Of</label><input id="ageTarget" type="date" value="${today}" class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-sm"></div>
+                    </div>
+                    <button onclick="runAgeCalc()" class="px-5 py-2.5 rounded-xl bg-emerald text-white text-sm font-semibold hover:bg-emerald-teal">Calculate Exact Age</button>
+                    <div id="ageResult" class="hidden p-4 rounded-xl bg-emerald-soft dark:bg-emerald/15 border border-emerald text-center"></div>
+                `;
+            } else if (id === 'word-count') {
+                body.innerHTML = `
+                    <textarea id="wcInput" rows="6" oninput="runWordCount()" placeholder="Type or paste your text here..." class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 p-3 text-sm outline-none focus:border-emerald"></textarea>
+                    <div class="grid grid-cols-3 gap-3 text-center">
+                        <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800"><div id="wcWords" class="text-xl font-extrabold text-navy dark:text-emerald">0</div><div class="text-[11px] text-slate-500">Words</div></div>
+                        <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800"><div id="wcChars" class="text-xl font-extrabold text-navy dark:text-emerald">0</div><div class="text-[11px] text-slate-500">Characters</div></div>
+                        <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800"><div id="wcLines" class="text-xl font-extrabold text-navy dark:text-emerald">0</div><div class="text-[11px] text-slate-500">Lines</div></div>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="convertCase('upper')" class="px-3 py-1.5 rounded-lg bg-navy text-white text-xs font-semibold">UPPERCASE</button>
+                        <button onclick="convertCase('lower')" class="px-3 py-1.5 rounded-lg bg-navy text-white text-xs font-semibold">lowercase</button>
+                        <button onclick="convertCase('title')" class="px-3 py-1.5 rounded-lg bg-emerald text-white text-xs font-semibold">Title Case</button>
+                        <button onclick="copyTextById('wcInput')" class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-semibold ml-auto">Copy Text</button>
+                    </div>
+                `;
+            } else if (id === 'qr-gen') {
+                body.innerHTML = `
+                    <input id="qrText" type="text" placeholder="Enter URL, UPI ID, or text..." class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-sm">
+                    <button onclick="runQrGen()" class="px-5 py-2.5 rounded-xl bg-emerald text-white text-sm font-semibold hover:bg-emerald-teal">Generate QR Code</button>
+                    <div id="qrCanvasWrap" class="flex flex-col items-center gap-3 pt-4 hidden">
+                        <div class="p-3 bg-white rounded-xl border border-slate-200 shadow"><canvas id="qrCanvas"></canvas></div>
+                        <button onclick="downloadQR()" class="px-4 py-2 rounded-lg bg-navy text-white text-xs font-semibold"><i class="fa-solid fa-download mr-1"></i> Download PNG</button>
+                    </div>
+                `;
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeToolModal() {
+            const modal = document.getElementById('toolModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function runKbResize() {
+            const file = document.getElementById('kbFileInput').files[0];
+            const targetKb = parseFloat(document.getElementById('kbTarget').value) || 50;
+            if (!file) return showToast('Please upload an image first.');
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const img = new Image();
+                img.onload = () => {
+                    const canvas = document.createElement('canvas');
+                    let w = img.width, h = img.height, maxDim = 1200;
+                    if (w > maxDim || h > maxDim) { const r = Math.min(maxDim / w, maxDim / h); w = Math.round(w * r); h = Math.round(h * r); }
+                    canvas.width = w; canvas.height = h;
+                    canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+                    let q = 0.9, dataUrl = '';
+                    for (let i = 0; i < 12; i++) {
+                        dataUrl = canvas.toDataURL('image/jpeg', q);
+                        if ((dataUrl.length * 0.75) / 1024 <= targetKb || q <= 0.1) break;
+                        q -= 0.08;
+                    }
+                    const res = document.getElementById('kbResult');
+                    res.innerHTML = `<p class="text-xs text-emerald-teal font-semibold">Final size: ~${((dataUrl.length * 0.75) / 1024).toFixed(1)} KB</p><img src="${dataUrl}" class="max-h-48 mx-auto rounded-lg border"><div class="text-center"><a href="${dataUrl}" download="resized_${targetKb}kb.jpg" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-navy text-white text-xs font-semibold"><i class="fa-solid fa-download"></i> Download JPG</a></div>`;
+                    res.classList.remove('hidden');
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function runPhotoDate() {
+            const file = document.getElementById('pdFileInput').files[0];
+            const name = (document.getElementById('pdName').value || '').trim().toUpperCase();
+            const date = (document.getElementById('pdDate').value || '').trim();
+            if (!file) return showToast('Please upload a passport photo.');
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const img = new Image();
+                img.onload = () => {
+                    const canvas = document.createElement('canvas');
+                    canvas.width = 400; canvas.height = 520;
+                    const ctx = canvas.getContext('2d');
+                    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 400, 520);
+                    ctx.drawImage(img, 0, 0, 400, 430);
+                    ctx.strokeStyle = '#0F2C59'; ctx.lineWidth = 2;
+                    ctx.beginPath(); ctx.moveTo(0, 430); ctx.lineTo(400, 430); ctx.stroke();
+                    ctx.fillStyle = '#1E293B'; ctx.textAlign = 'center';
+                    ctx.font = 'bold 24px Inter, sans-serif'; ctx.fillText(name || 'YOUR NAME', 200, 468);
+                    ctx.font = '600 20px Inter, sans-serif'; ctx.fillText(date || 'DD-MM-YYYY', 200, 502);
+                    const dataUrl = canvas.toDataURL('image/jpeg', 0.92);
+                    const res = document.getElementById('pdResult');
+                    res.innerHTML = `<img src="${dataUrl}" class="max-h-60 mx-auto rounded-lg border shadow"><a href="${dataUrl}" download="photo_with_name_date.jpg" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-navy text-white text-xs font-semibold"><i class="fa-solid fa-download"></i> Download JPG</a>`;
+                    res.classList.remove('hidden');
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function runAgeCalc() {
+            const dobStr = document.getElementById('ageDob').value;
+            const targetStr = document.getElementById('ageTarget').value;
+            if (!dobStr || !targetStr) return showToast('Select both dates.');
+            const dob = new Date(dobStr), target = new Date(targetStr);
+            if (dob > target) return showToast('Date of birth cannot be after target date.');
+            let y = target.getFullYear() - dob.getFullYear(), m = target.getMonth() - dob.getMonth(), d = target.getDate() - dob.getDate();
+            if (d < 0) { m--; d += new Date(target.getFullYear(), target.getMonth(), 0).getDate(); }
+            if (m < 0) { y--; m += 12; }
+            const res = document.getElementById('ageResult');
+            res.innerHTML = `<div class="text-2xl font-extrabold text-navy dark:text-emerald">${y} Years, ${m} Months, ${d} Days</div><p class="text-xs text-slate-600 dark:text-slate-300 mt-1">Exact age as of ${targetStr}</p>`;
+            res.classList.remove('hidden');
+        }
+
+        function runWordCount() {
+            const val = document.getElementById('wcInput').value;
+            document.getElementById('wcWords').textContent = val.trim() ? val.trim().split(/\s+/).length : 0;
+            document.getElementById('wcChars').textContent = val.length;
+            document.getElementById('wcLines').textContent = val ? val.split(/\r\n|\r|\n/).length : 0;
+        }
+        function convertCase(type) {
+            const el = document.getElementById('wcInput');
+            if (type === 'upper') el.value = el.value.toUpperCase();
+            if (type === 'lower') el.value = el.value.toLowerCase();
+            if (type === 'title') el.value = el.value.toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
+            runWordCount();
+        }
+        function runQrGen() {
+            const text = document.getElementById('qrText').value.trim();
+            if (!text) return showToast('Enter text or URL first.');
+            document.getElementById('qrCanvasWrap').classList.remove('hidden');
+            new QRious({ element: document.getElementById('qrCanvas'), value: text, size: 190, foreground: '#0F2C59', background: '#FFFFFF' });
+        }
+        function downloadQR() {
+            const a = document.createElement('a');
+            a.href = document.getElementById('qrCanvas').toDataURL('image/png');
+            a.download = 'officetools_qr.png';
+            a.click();
+        }
+
+        renderTools();
+    </script>
 </body>
 </html>
