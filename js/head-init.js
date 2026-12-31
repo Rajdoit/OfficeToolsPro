@@ -1,12 +1,4 @@
 // js/head-init.js
-// 1. Dark/Light mode turant apply karein (No Flash)
-(function () {
-    const savedTheme = localStorage.getItem('otp_theme');
-    const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    if (savedTheme === 'dark' || (!savedTheme && systemDark)) {
-        document.documentElement.classList.add('dark');
-    }
-})();
 
 // 2. Common Tailwind config (har page me dobara likhne ki zaroorat nahi)
 tailwind.config = {
@@ -23,3 +15,12 @@ tailwind.config = {
         }
     }
 };
+
+// 1. Dark/Light mode turant apply karein (No Flash)
+(function () {
+    const savedTheme = localStorage.getItem('otp_theme');
+    const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    if (savedTheme === 'dark' || (!savedTheme && systemDark)) {
+        document.documentElement.classList.add('dark');
+    }
+})();
