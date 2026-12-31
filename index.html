@@ -51,12 +51,7 @@
                     </div>
                 </a>
 
-                <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-200">
-                    <a href="tools/unicode-to-devlys.html" class="hover:text-emerald transition">Unicode ↔ DevLys</a>
-                    <a href="#tools-hub" onclick="setCategory('pdf')" class="hover:text-emerald transition">PDF Tools</a>
-                    <a href="#tools-hub" onclick="setCategory('image')" class="hover:text-emerald transition">Image &amp; Forms</a>
-                    <a href="#tools-hub" onclick="setCategory('utility')" class="hover:text-emerald transition">Scan &amp; Utilities</a>
-                </nav>
+                <nav id="otpHeaderNav" class="hidden lg:flex items-center gap-5"></nav>
 
                 <div class="flex items-center gap-2 sm:gap-3 justify-end">
                     <span class="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald/15 text-emerald border border-emerald/30 whitespace-nowrap">
@@ -335,10 +330,10 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
             <p>© <span id="yearNow"></span> <strong class="text-white">OfficeTools Pro</strong>. All rights reserved. Built for speed, privacy &amp; productivity.</p>
             <div class="flex flex-wrap items-center gap-5">
-                <a href="#" onclick="showToast('About Us page placeholder.'); return false;" class="hover:text-emerald transition">About</a>
-                <a href="#" onclick="showToast('Privacy Policy: 100% client-side processing.'); return false;" class="hover:text-emerald transition">Privacy Policy</a>
-                <a href="#" onclick="showToast('Terms of Use placeholder.'); return false;" class="hover:text-emerald transition">Terms</a>
-                <a href="#" onclick="showToast('Contact Us placeholder.'); return false;" class="hover:text-emerald transition">Contact</a>
+                <a href="pages/about.html" class="hover:text-emerald transition">About</a>
+                <a href="pages/privacy-policy.html" class="hover:text-emerald transition">Privacy Policy</a>
+                <a href="pages/terms.html" class="hover:text-emerald transition">Terms</a>
+                <a href="pages/contact.html" class="hover:text-emerald transition">Contact</a>
             </div>
         </div>
     </footer>
@@ -363,40 +358,11 @@
     </div>
 
     <!-- Modular JS Files -->
+    <script src="js/tools-data.js"></script>
+    <script src="js/common.js"></script>
     <script src="js/devlys-engine.js"></script>
     <script src="js/docx-processor.js"></script>
     <script>
-        document.getElementById('yearNow').textContent = new Date().getFullYear();
-
-        // Dark Mode
-        const themeToggle = document.getElementById('themeToggle');
-        if (localStorage.getItem('otp_theme') === 'dark') document.documentElement.classList.add('dark');
-        themeToggle.addEventListener('click', () => {
-            document.documentElement.classList.toggle('dark');
-            localStorage.setItem('otp_theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
-        });
-
-        // Toast & Clipboard
-        let toastTimer = null;
-        function showToast(msg) {
-            const toast = document.getElementById('toast');
-            document.getElementById('toastMsg').textContent = msg;
-            toast.classList.remove('hidden');
-            clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => toast.classList.add('hidden'), 3200);
-        }
-        function copyTextById(id) {
-            const el = document.getElementById(id);
-            if (!el || !el.value) return showToast('Nothing to copy yet.');
-            el.select();
-            document.execCommand('copy');
-            showToast('Copied to clipboard!');
-        }
-        function toggleFaq(btn) {
-            btn.nextElementSibling.classList.toggle('hidden');
-            btn.querySelector('i').classList.toggle('rotate-180');
-        }
-
         // Hero Tabs
         function switchHeroTab(tab) {
             const docxBtn = document.getElementById('tabDocxBtn');
@@ -422,7 +388,8 @@
             const parts = splitHindiAndEnglish(val);
             document.getElementById('liveOutputText').value = parts.map(p => p.isHindi ? unicodeToDevlys010(p.text) : p.text).join('');
         }
-        document.getElementById('liveInputText').addEventListener('input', runLiveTextConvert);
+        const liveIn = document.getElementById('liveInputText');
+        if (liveIn) liveIn.addEventListener('input', runLiveTextConvert);
         function clearLiveText() {
             document.getElementById('liveInputText').value = '';
             document.getElementById('liveOutputText').value = '';
@@ -448,69 +415,63 @@
             statusBox.classList.add('hidden');
         }
 
-        fileInput.addEventListener('change', (e) => setSelectedFile(e.target.files[0]));
-        ['dragover', 'dragenter'].forEach(ev => dropZone.addEventListener(ev, (e) => { e.preventDefault(); dropZone.classList.add('drop-zone-active'); }));
-        ['dragleave', 'drop'].forEach(ev => dropZone.addEventListener(ev, (e) => { e.preventDefault(); dropZone.classList.remove('drop-zone-active'); }));
-        dropZone.addEventListener('drop', (e) => { if (e.dataTransfer.files.length) setSelectedFile(e.dataTransfer.files[0]); });
+        if (fileInput && dropZone) {
+            fileInput.addEventListener('change', (e) => setSelectedFile(e.target.files[0]));
+            ['dragover', 'dragenter'].forEach(ev => dropZone.addEventListener(ev, (e) => { e.preventDefault(); dropZone.classList.add('drop-zone-active'); }));
+            ['dragleave', 'drop'].forEach(ev => dropZone.addEventListener(ev, (e) => { e.preventDefault(); dropZone.classList.remove('drop-zone-active'); }));
+            dropZone.addEventListener('drop', (e) => { if (e.dataTransfer.files.length) setSelectedFile(e.dataTransfer.files[0]); });
+        }
 
-        resetBtn.addEventListener('click', () => {
-            activeDocxFile = null; fileInput.value = '';
-            selectedFileNameEl.classList.add('hidden');
-            convertBtn.disabled = true; resetBtn.classList.add('hidden'); statusBox.classList.add('hidden');
-        });
+        if (resetBtn) {
+            resetBtn.addEventListener('click', () => {
+                activeDocxFile = null; fileInput.value = '';
+                selectedFileNameEl.classList.add('hidden');
+                convertBtn.disabled = true; resetBtn.classList.add('hidden'); statusBox.classList.add('hidden');
+            });
+        }
 
-        convertBtn.addEventListener('click', async () => {
-            if (!activeDocxFile) return;
-            convertBtn.disabled = true;
-            convertBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Converting...`;
-            try {
-                const res = await convertDocxDocument(activeDocxFile, {
-                    protectEnglish: document.getElementById('optProtectEnglish').checked,
-                    convertHeaders: document.getElementById('optConvertHeaders').checked,
-                    targetFont: document.getElementById('optTargetFont').value
-                });
-                statusBox.className = 'rounded-xl p-4 border text-sm space-y-1 bg-emerald-soft dark:bg-emerald/15 border-emerald text-navy dark:text-emerald-soft';
-                statusBox.innerHTML = `
-                    <div class="font-bold flex items-center gap-2 text-emerald-teal dark:text-emerald"><i class="fa-solid fa-circle-check"></i> Conversion Complete &amp; Downloaded!</div>
-                    <p class="text-xs opacity-90">Saved <strong>${res.outName}</strong> — Processed <strong>${res.modifiedFiles}</strong> XML part(s), converted <strong>${res.convertedRunsCount}</strong> Hindi runs (~<strong>${res.convertedWordsCount}</strong> words) to <strong>${res.targetFont}</strong>.</p>
-                `;
-                statusBox.classList.remove('hidden');
-                showToast(`Downloaded ${res.outName}`);
-            } catch (err) {
-                console.error(err);
-                statusBox.className = 'rounded-xl p-4 border text-sm bg-red-50 dark:bg-red-950/40 border-red-300 dark:border-red-800 text-red-700 dark:text-red-200';
-                statusBox.innerHTML = `<strong>Error:</strong> Could not process this .docx file. Make sure it is not password-protected or corrupted.`;
-                statusBox.classList.remove('hidden');
-            } finally {
-                convertBtn.disabled = false;
-                convertBtn.innerHTML = `<i class="fa-solid fa-wand-magic-sparkles"></i> Convert to DevLys 010 (.docx)`;
-            }
-        });
+        if (convertBtn) {
+            convertBtn.addEventListener('click', async () => {
+                if (!activeDocxFile) return;
+                convertBtn.disabled = true;
+                convertBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Converting...`;
+                try {
+                    const res = await convertDocxDocument(activeDocxFile, {
+                        protectEnglish: document.getElementById('optProtectEnglish').checked,
+                        convertHeaders: document.getElementById('optConvertHeaders').checked,
+                        targetFont: document.getElementById('optTargetFont').value
+                    });
+                    statusBox.className = 'rounded-xl p-4 border text-sm space-y-1 bg-emerald-soft dark:bg-emerald/15 border-emerald text-navy dark:text-emerald-soft';
+                    statusBox.innerHTML = `
+                        <div class="font-bold flex items-center gap-2 text-emerald-teal dark:text-emerald"><i class="fa-solid fa-circle-check"></i> Conversion Complete &amp; Downloaded!</div>
+                        <p class="text-xs opacity-90">Saved <strong>${res.outName}</strong> — Processed <strong>${res.modifiedFiles}</strong> XML part(s), converted <strong>${res.convertedRunsCount}</strong> Hindi runs (~<strong>${res.convertedWordsCount}</strong> words) to <strong>${res.targetFont}</strong>.</p>
+                    `;
+                    statusBox.classList.remove('hidden');
+                    showToast(`Downloaded ${res.outName}`);
+                } catch (err) {
+                    console.error(err);
+                    statusBox.className = 'rounded-xl p-4 border text-sm bg-red-50 dark:bg-red-950/40 border-red-300 dark:border-red-800 text-red-700 dark:text-red-200';
+                    statusBox.innerHTML = `<strong>Error:</strong> Could not process this .docx file. Make sure it is not password-protected or corrupted.`;
+                    statusBox.classList.remove('hidden');
+                } finally {
+                    convertBtn.disabled = false;
+                    convertBtn.innerHTML = `<i class="fa-solid fa-wand-magic-sparkles"></i> Convert to DevLys 010 (.docx)`;
+                }
+            });
+        }
 
-        // All 15 Tools Catalog
-        const TOOLS = [
-            { id: 'u2d', title: 'Unicode ↔ Devlys 010 (.docx)', desc: 'Preserve Word formatting, tables, bold, English words & numbers.', cat: 'hindi', icon: 'fa-file-word', color: 'from-navy to-navy-light', live: true, url: 'tools/unicode-to-devlys.html' },
-            { id: 'kb-resizer', title: 'Exact KB Image Resizer', desc: 'Compress JPG/PNG to exact target size like 20KB, 50KB, or 100KB for exam forms.', cat: 'image', icon: 'fa-compress', color: 'from-emerald to-emerald-teal', live: true },
-            { id: 'photo-date', title: 'Photo + Name & Date Maker', desc: 'Add crisp Name & Date strip under passport photo for SSC/RPSC/UPSC forms.', cat: 'image', icon: 'fa-id-badge', color: 'from-navy to-emerald-teal', live: true },
-            { id: 'age-calc', title: 'Exact Age Calculator', desc: 'Calculate exact Years, Months & Days as of any exam cut-off date.', cat: 'utility', icon: 'fa-calendar-days', color: 'from-navy-light to-navy', live: true },
-            { id: 'word-count', title: 'Word Counter & Case Converter', desc: 'Count words/characters and convert UPPERCASE, lowercase, or Title Case.', cat: 'utility', icon: 'fa-font', color: 'from-emerald-teal to-emerald', live: true },
-            { id: 'qr-gen', title: 'QR Code Generator', desc: 'Create instant QR codes for UPI links, websites, Wi-Fi, or text.', cat: 'utility', icon: 'fa-qrcode', color: 'from-charcoal to-navy', live: true },
-            // 9 Separate Upcoming Tools
-            { id: 'krutidev', title: 'Unicode ↔ KrutiDev 010', desc: 'Convert Hindi text & Word documents for UP, MP, Bihar & typing tests.', cat: 'hindi', icon: 'fa-language', color: 'from-navy/80 to-navy-light/80', live: false },
-            { id: 'chanakya', title: 'Chanakya ↔ Unicode Converter', desc: 'Fast converter for DTP, printing press & newspaper layouts.', cat: 'hindi', icon: 'fa-newspaper', color: 'from-navy/80 to-emerald-teal/80', live: false },
-            { id: 'pdf-merge', title: 'Merge PDF Files', desc: 'Combine multiple PDF documents into one single ordered PDF.', cat: 'pdf', icon: 'fa-object-group', color: 'from-navy/80 to-navy-light/80', live: false },
-            { id: 'pdf-split', title: 'Split / Extract PDF', desc: 'Extract specific pages or split large PDF files instantly.', cat: 'pdf', icon: 'fa-scissors', color: 'from-emerald-teal/80 to-navy/80', live: false },
-            { id: 'pdf-compress', title: 'Compress PDF (100KB)', desc: 'Reduce PDF size without losing text readability for online portals.', cat: 'pdf', icon: 'fa-file-zipper', color: 'from-emerald-teal/80 to-navy/80', live: false },
-            { id: 'img-to-pdf', title: 'JPG / PNG to PDF', desc: 'Convert photos and scanned documents into a clean A4 PDF.', cat: 'pdf', icon: 'fa-file-image', color: 'from-navy-light/80 to-emerald/80', live: false },
-            { id: 'passport-sheet', title: 'Passport Photo A4 Sheet', desc: 'Create 8 or 12 ready-to-print passport photos on a single A4 sheet.', cat: 'image', icon: 'fa-table-cells', color: 'from-emerald/80 to-navy/80', live: false },
-            { id: 'doc-scanner', title: 'Document Scanner (Camera)', desc: 'Capture photos with phone camera & apply B&W / Magic Color filter.', cat: 'utility', icon: 'fa-camera', color: 'from-navy/80 to-emerald/80', live: false },
-            { id: 'ocr', title: 'Image to Text (OCR)', desc: 'Extract Hindi & English text from scanned images or screenshots.', cat: 'utility', icon: 'fa-eye', color: 'from-navy-light/80 to-emerald/80', live: false },
-        ];
+        // All 16 Live Tools Cards (direct links to tools/*.html — NO popups)
+        const TOOLS = (typeof OTP_TOOLS !== 'undefined')
+            ? OTP_TOOLS.map(t => ({
+                id: t.id, title: t.title, desc: t.desc, cat: t.cat, icon: t.icon, color: t.accent, url: 'tools/' + t.file
+            }))
+            : [];
 
         let currentCat = 'all', searchQuery = '';
 
         function renderTools() {
             const grid = document.getElementById('toolsGrid');
+            if (!grid) return;
             const filtered = TOOLS.filter(t => {
                 const matchCat = currentCat === 'all' || t.cat === currentCat;
                 const q = searchQuery.toLowerCase();
@@ -521,27 +482,23 @@
                 return;
             }
             grid.innerHTML = filtered.map(t => `
-                <div onclick="handleToolClick('${t.id}')"
-                    class="group cursor-pointer bg-white dark:bg-slate-900 rounded-2xl border ${t.live ? 'border-slate-200 dark:border-slate-800 hover:border-emerald' : 'border-dashed border-slate-300 dark:border-slate-700'} p-5 hover:shadow-lg transition-all flex flex-col justify-between">
+                <a href="${t.url}"
+                    class="group cursor-pointer bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-emerald p-5 hover:shadow-lg transition-all flex flex-col justify-between block">
                     <div>
                         <div class="flex items-start justify-between gap-2 mb-3">
                             <div class="w-11 h-11 rounded-xl bg-gradient-to-br ${t.color} text-white flex items-center justify-center text-lg shadow-sm group-hover:scale-105 transition">
                                 <i class="fa-solid ${t.icon}"></i>
                             </div>
-                            ${t.live
-                                ? `<span class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full bg-emerald-soft text-emerald-teal dark:bg-emerald/20 dark:text-emerald">Live</span>`
-                                : `<span class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400">Soon</span>`
-                            }
+                            <span class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full bg-emerald-soft text-emerald-teal dark:bg-emerald/20 dark:text-emerald">Live</span>
                         </div>
                         <h3 class="font-bold text-navy dark:text-white text-sm sm:text-base group-hover:text-emerald-teal dark:group-hover:text-emerald transition">${t.title}</h3>
                         <p class="mt-1.5 text-xs text-slate-500 dark:text-slate-400 leading-relaxed">${t.desc}</p>
                     </div>
-                    <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-semibold ${t.live ? 'text-emerald-teal dark:text-emerald' : 'text-slate-400'}">
-                        <span>${t.live ? 'Open Tool' : 'Roadmap Preview'}</span>
+                    <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-semibold text-emerald-teal dark:text-emerald">
+                        <span>Open Tool</span>
                         <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
                     </div>
-                </div>
-            `).join('');
+                </a>`).join('');
         }
 
         function setCategory(cat) {
@@ -553,189 +510,13 @@
             });
             renderTools();
         }
-        document.getElementById('navSearchInput').addEventListener('input', (e) => { searchQuery = e.target.value; renderTools(); });
-        document.getElementById('mobileSearchInput').addEventListener('input', (e) => { searchQuery = e.target.value; renderTools(); });
 
-        // Modal Tools Logic
-        function handleToolClick(id) {
-            const tool = TOOLS.find(t => t.id === id);
-            if (!tool) return;
-            if (tool.id === 'u2d') { document.getElementById('hero-converter').scrollIntoView({ behavior: 'smooth' }); return; }
-            if (!tool.live) { showToast(`${tool.title} is coming soon!`); return; }
+        const navSearch = document.getElementById('navSearchInput');
+        if (navSearch) navSearch.addEventListener('input', (e) => { searchQuery = e.target.value; renderTools(); });
+        const mobSearch = document.getElementById('mobileSearchInput');
+        if (mobSearch) mobSearch.addEventListener('input', (e) => { searchQuery = e.target.value; renderTools(); });
 
-            const modal = document.getElementById('toolModal');
-            document.getElementById('modalTitle').innerHTML = `<i class="fa-solid ${tool.icon} text-emerald"></i> ${tool.title}`;
-            const body = document.getElementById('modalBody');
-
-            if (id === 'kb-resizer') {
-                body.innerHTML = `
-                    <p class="text-xs text-slate-500 dark:text-slate-400">Upload any JPG or PNG image and set your target file size (20KB, 50KB, 100KB).</p>
-                    <input id="kbFileInput" type="file" accept="image/*" class="w-full text-sm file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-emerald-soft file:text-emerald-teal">
-                    <div class="flex flex-wrap items-center gap-3">
-                        <label class="text-sm font-semibold text-navy dark:text-slate-200">Target Size (KB):</label>
-                        <input id="kbTarget" type="number" value="50" min="5" max="2000" class="w-28 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-1.5 text-sm">
-                        <div class="flex gap-1.5">
-                            <button onclick="document.getElementById('kbTarget').value=20" class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 text-xs font-semibold">20KB</button>
-                            <button onclick="document.getElementById('kbTarget').value=50" class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 text-xs font-semibold">50KB</button>
-                            <button onclick="document.getElementById('kbTarget').value=100" class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 text-xs font-semibold">100KB</button>
-                        </div>
-                    </div>
-                    <button onclick="runKbResize()" class="px-5 py-2.5 rounded-xl bg-emerald text-white text-sm font-semibold hover:bg-emerald-teal">Resize &amp; Preview</button>
-                    <div id="kbResult" class="hidden space-y-3 pt-3 border-t border-slate-200 dark:border-slate-800"></div>
-                `;
-            } else if (id === 'photo-date') {
-                body.innerHTML = `
-                    <input id="pdFileInput" type="file" accept="image/*" class="w-full text-sm file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-emerald-soft file:text-emerald-teal">
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <input id="pdName" type="text" placeholder="Full Name (e.g. RAHUL SHARMA)" class="rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-sm">
-                        <input id="pdDate" type="text" placeholder="Date (e.g. 30-12-2026)" class="rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-sm">
-                    </div>
-                    <button onclick="runPhotoDate()" class="px-5 py-2.5 rounded-xl bg-emerald text-white text-sm font-semibold hover:bg-emerald-teal">Generate Photo</button>
-                    <div id="pdResult" class="hidden space-y-3 text-center pt-3 border-t border-slate-200 dark:border-slate-800"></div>
-                `;
-            } else if (id === 'age-calc') {
-                const today = new Date().toISOString().split('T')[0];
-                body.innerHTML = `
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div><label class="text-xs font-semibold text-navy dark:text-slate-300 block mb-1">Date of Birth</label><input id="ageDob" type="date" class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-sm"></div>
-                        <div><label class="text-xs font-semibold text-navy dark:text-slate-300 block mb-1">Age As Of</label><input id="ageTarget" type="date" value="${today}" class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-sm"></div>
-                    </div>
-                    <button onclick="runAgeCalc()" class="px-5 py-2.5 rounded-xl bg-emerald text-white text-sm font-semibold hover:bg-emerald-teal">Calculate Exact Age</button>
-                    <div id="ageResult" class="hidden p-4 rounded-xl bg-emerald-soft dark:bg-emerald/15 border border-emerald text-center"></div>
-                `;
-            } else if (id === 'word-count') {
-                body.innerHTML = `
-                    <textarea id="wcInput" rows="6" oninput="runWordCount()" placeholder="Type or paste your text here..." class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 p-3 text-sm outline-none focus:border-emerald"></textarea>
-                    <div class="grid grid-cols-3 gap-3 text-center">
-                        <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800"><div id="wcWords" class="text-xl font-extrabold text-navy dark:text-emerald">0</div><div class="text-[11px] text-slate-500">Words</div></div>
-                        <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800"><div id="wcChars" class="text-xl font-extrabold text-navy dark:text-emerald">0</div><div class="text-[11px] text-slate-500">Characters</div></div>
-                        <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800"><div id="wcLines" class="text-xl font-extrabold text-navy dark:text-emerald">0</div><div class="text-[11px] text-slate-500">Lines</div></div>
-                    </div>
-                    <div class="flex flex-wrap gap-2">
-                        <button onclick="convertCase('upper')" class="px-3 py-1.5 rounded-lg bg-navy text-white text-xs font-semibold">UPPERCASE</button>
-                        <button onclick="convertCase('lower')" class="px-3 py-1.5 rounded-lg bg-navy text-white text-xs font-semibold">lowercase</button>
-                        <button onclick="convertCase('title')" class="px-3 py-1.5 rounded-lg bg-emerald text-white text-xs font-semibold">Title Case</button>
-                        <button onclick="copyTextById('wcInput')" class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-semibold ml-auto">Copy Text</button>
-                    </div>
-                `;
-            } else if (id === 'qr-gen') {
-                body.innerHTML = `
-                    <input id="qrText" type="text" placeholder="Enter URL, UPI ID, or text..." class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-sm">
-                    <button onclick="runQrGen()" class="px-5 py-2.5 rounded-xl bg-emerald text-white text-sm font-semibold hover:bg-emerald-teal">Generate QR Code</button>
-                    <div id="qrCanvasWrap" class="flex flex-col items-center gap-3 pt-4 hidden">
-                        <div class="p-3 bg-white rounded-xl border border-slate-200 shadow"><canvas id="qrCanvas"></canvas></div>
-                        <button onclick="downloadQR()" class="px-4 py-2 rounded-lg bg-navy text-white text-xs font-semibold"><i class="fa-solid fa-download mr-1"></i> Download PNG</button>
-                    </div>
-                `;
-            }
-
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function closeToolModal() {
-            const modal = document.getElementById('toolModal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        function runKbResize() {
-            const file = document.getElementById('kbFileInput').files[0];
-            const targetKb = parseFloat(document.getElementById('kbTarget').value) || 50;
-            if (!file) return showToast('Please upload an image first.');
-            const reader = new FileReader();
-            reader.onload = (e) => {
-                const img = new Image();
-                img.onload = () => {
-                    const canvas = document.createElement('canvas');
-                    let w = img.width, h = img.height, maxDim = 1200;
-                    if (w > maxDim || h > maxDim) { const r = Math.min(maxDim / w, maxDim / h); w = Math.round(w * r); h = Math.round(h * r); }
-                    canvas.width = w; canvas.height = h;
-                    canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-                    let q = 0.9, dataUrl = '';
-                    for (let i = 0; i < 12; i++) {
-                        dataUrl = canvas.toDataURL('image/jpeg', q);
-                        if ((dataUrl.length * 0.75) / 1024 <= targetKb || q <= 0.1) break;
-                        q -= 0.08;
-                    }
-                    const res = document.getElementById('kbResult');
-                    res.innerHTML = `<p class="text-xs text-emerald-teal font-semibold">Final size: ~${((dataUrl.length * 0.75) / 1024).toFixed(1)} KB</p><img src="${dataUrl}" class="max-h-48 mx-auto rounded-lg border"><div class="text-center"><a href="${dataUrl}" download="resized_${targetKb}kb.jpg" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-navy text-white text-xs font-semibold"><i class="fa-solid fa-download"></i> Download JPG</a></div>`;
-                    res.classList.remove('hidden');
-                };
-                img.src = e.target.result;
-            };
-            reader.readAsDataURL(file);
-        }
-
-        function runPhotoDate() {
-            const file = document.getElementById('pdFileInput').files[0];
-            const name = (document.getElementById('pdName').value || '').trim().toUpperCase();
-            const date = (document.getElementById('pdDate').value || '').trim();
-            if (!file) return showToast('Please upload a passport photo.');
-            const reader = new FileReader();
-            reader.onload = (e) => {
-                const img = new Image();
-                img.onload = () => {
-                    const canvas = document.createElement('canvas');
-                    canvas.width = 400; canvas.height = 520;
-                    const ctx = canvas.getContext('2d');
-                    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 400, 520);
-                    ctx.drawImage(img, 0, 0, 400, 430);
-                    ctx.strokeStyle = '#0F2C59'; ctx.lineWidth = 2;
-                    ctx.beginPath(); ctx.moveTo(0, 430); ctx.lineTo(400, 430); ctx.stroke();
-                    ctx.fillStyle = '#1E293B'; ctx.textAlign = 'center';
-                    ctx.font = 'bold 24px Inter, sans-serif'; ctx.fillText(name || 'YOUR NAME', 200, 468);
-                    ctx.font = '600 20px Inter, sans-serif'; ctx.fillText(date || 'DD-MM-YYYY', 200, 502);
-                    const dataUrl = canvas.toDataURL('image/jpeg', 0.92);
-                    const res = document.getElementById('pdResult');
-                    res.innerHTML = `<img src="${dataUrl}" class="max-h-60 mx-auto rounded-lg border shadow"><a href="${dataUrl}" download="photo_with_name_date.jpg" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-navy text-white text-xs font-semibold"><i class="fa-solid fa-download"></i> Download JPG</a>`;
-                    res.classList.remove('hidden');
-                };
-                img.src = e.target.result;
-            };
-            reader.readAsDataURL(file);
-        }
-
-        function runAgeCalc() {
-            const dobStr = document.getElementById('ageDob').value;
-            const targetStr = document.getElementById('ageTarget').value;
-            if (!dobStr || !targetStr) return showToast('Select both dates.');
-            const dob = new Date(dobStr), target = new Date(targetStr);
-            if (dob > target) return showToast('Date of birth cannot be after target date.');
-            let y = target.getFullYear() - dob.getFullYear(), m = target.getMonth() - dob.getMonth(), d = target.getDate() - dob.getDate();
-            if (d < 0) { m--; d += new Date(target.getFullYear(), target.getMonth(), 0).getDate(); }
-            if (m < 0) { y--; m += 12; }
-            const res = document.getElementById('ageResult');
-            res.innerHTML = `<div class="text-2xl font-extrabold text-navy dark:text-emerald">${y} Years, ${m} Months, ${d} Days</div><p class="text-xs text-slate-600 dark:text-slate-300 mt-1">Exact age as of ${targetStr}</p>`;
-            res.classList.remove('hidden');
-        }
-
-        function runWordCount() {
-            const val = document.getElementById('wcInput').value;
-            document.getElementById('wcWords').textContent = val.trim() ? val.trim().split(/\s+/).length : 0;
-            document.getElementById('wcChars').textContent = val.length;
-            document.getElementById('wcLines').textContent = val ? val.split(/\r\n|\r|\n/).length : 0;
-        }
-        function convertCase(type) {
-            const el = document.getElementById('wcInput');
-            if (type === 'upper') el.value = el.value.toUpperCase();
-            if (type === 'lower') el.value = el.value.toLowerCase();
-            if (type === 'title') el.value = el.value.toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
-            runWordCount();
-        }
-        function runQrGen() {
-            const text = document.getElementById('qrText').value.trim();
-            if (!text) return showToast('Enter text or URL first.');
-            document.getElementById('qrCanvasWrap').classList.remove('hidden');
-            new QRious({ element: document.getElementById('qrCanvas'), value: text, size: 190, foreground: '#0F2C59', background: '#FFFFFF' });
-        }
-        function downloadQR() {
-            const a = document.createElement('a');
-            a.href = document.getElementById('qrCanvas').toDataURL('image/png');
-            a.download = 'officetools_qr.png';
-            a.click();
-        }
-
+        // Render immediately on load
         renderTools();
     </script>
 </body>

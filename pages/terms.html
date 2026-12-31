@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms of Use — OfficeTools Pro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+                    colors: {
+                        navy: { DEFAULT: '#0F2C59', light: '#1E3A8A', dark: '#0A1E3D' },
+                        emerald: { DEFAULT: '#10B981', teal: '#0D9488', soft: '#ECFDF5' },
+                        charcoal: '#1E293B',
+                        softbg: '#F8FAFC'
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="bg-softbg text-charcoal dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col font-sans antialiased">
+    <header class="sticky top-0 z-40 bg-navy/95 dark:bg-navy-dark/95 backdrop-blur-md border-b border-navy-light/50 text-white shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            <a href="../index.html" class="flex items-center gap-2.5 shrink-0">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald to-emerald-teal flex items-center justify-center text-white font-extrabold text-sm">OT</div>
+                <span class="font-extrabold text-lg">OfficeTools <span class="text-emerald">Pro</span></span>
+            </a>
+            <nav id="otpHeaderNav" class="hidden lg:flex items-center gap-5"></nav>
+            <button id="themeToggle" aria-label="Toggle Dark Mode" class="w-9 h-9 rounded-lg flex items-center justify-center bg-white/10 text-white hover:bg-white/20 transition">
+                <i class="fa-solid fa-moon dark:hidden"></i>
+                <i class="fa-solid fa-sun hidden dark:inline text-emerald"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-4xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-10">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+            <div class="p-6 sm:p-8 bg-gradient-to-r from-navy to-navy-light text-white">
+                <h1 class="text-2xl sm:text-3xl font-extrabold">Terms of Use</h1>
+                <p class="mt-1.5 text-slate-200 text-sm">Last updated: December 30, 2026</p>
+            </div>
+            <div class="p-6 sm:p-8 space-y-5 text-sm leading-relaxed text-charcoal dark:text-slate-300">
+                
+    <p>By accessing and using <strong>OfficeTools Pro</strong>, you agree to comply with the following terms and conditions.</p>
+    <h2 class="text-lg font-bold text-navy dark:text-white pt-2">1. Acceptable Use</h2>
+    <p>All tools provided on this website are free for personal, educational, and official office productivity use. You agree not to misuse the website or attempt to disrupt its operation.</p>
+    <h2 class="text-lg font-bold text-navy dark:text-white pt-2">2. Accuracy &amp; Verification</h2>
+    <p>While we strive for high accuracy across our Hindi font converters, PDF tools, age calculators, and OCR tools, please always double-check converted official documents and form calculations before final submission or printing.</p>
+    <h2 class="text-lg font-bold text-navy dark:text-white pt-2">3. Limitation of Liability</h2>
+    <p>OfficeTools Pro is provided "as is" without warranties of any kind. We are not liable for any direct or indirect loss arising from the use of tools on this site.</p>
+    <h2 class="text-lg font-bold text-navy dark:text-white pt-2">4. Updates to Terms</h2>
+    <p>We may update these Terms of Use periodically. Continued use of the site after changes are posted constitutes acceptance of the revised terms.</p>
+    
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-charcoal text-slate-300 mt-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+            <p>© <span id="yearNow"></span> <strong class="text-white">OfficeTools Pro</strong>. All rights reserved.</p>
+            <div class="flex flex-wrap items-center gap-5">
+                <a href="../index.html" class="hover:text-emerald transition">Home</a>
+                <a href="about.html" class="hover:text-emerald transition">About</a>
+                <a href="privacy-policy.html" class="hover:text-emerald transition">Privacy Policy</a>
+                <a href="terms.html" class="hover:text-emerald transition">Terms</a>
+                <a href="contact.html" class="hover:text-emerald transition">Contact</a>
+            </div>
+        </div>
+    </footer>
+    <script src="../js/tools-data.js"></script>
+    <script src="../js/common.js"></script>
+</body>
+</html>
