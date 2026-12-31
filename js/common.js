@@ -3,6 +3,19 @@
  * Works seamlessly across root (/), /tools/ and /pages/
  * ========================================================= */
 
+function applySavedOrSystemTheme() {
+    const savedTheme = localStorage.getItem('otp_theme');
+    const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+    if (savedTheme === 'dark' || (!savedTheme && systemPrefersDark)) {
+        document.documentElement.classList.add('dark');
+    } else {
+        document.documentElement.classList.remove('dark');
+    }
+}
+// Page load hote hi turant apply karein
+applySavedOrSystemTheme();
+
 function otpIsSubdir() {
     const p = window.location.pathname;
     return p.includes('/tools/') || p.includes('/pages/');
@@ -165,9 +178,22 @@ document.addEventListener('DOMContentLoaded', () => {
     if (yearEl) yearEl.textContent = new Date().getFullYear();
 
     const themeToggle = document.getElementById('themeToggle');
-    if (localStorage.getItem('otp_theme') === 'dark') {
-        document.documentElement.classList.add('dark');
+    if (themeToggle) {
+        themeToggle.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+            localStorage.setItem(
+                'otp_theme',
+                document.documentElement.classList.contains('dark') ? 'dark' : 'light'
+            );
+        });
     }
+
+    // Agar user ne manually kuch set nahi kiya hai, to system theme change hone par auto-sync ho
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+        if (!localStorage.getItem('otp_theme')) {
+            document.documentElement.classList.toggle('dark', e.matches);
+        }
+    });
     if (themeToggle) {
         themeToggle.addEventListener('click', () => {
             document.documentElement.classList.toggle('dark');
@@ -177,6 +203,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     renderHeaderDropdowns();
     renderLeftSidebar();
+	renderFooter();
 });
 
 let toastTimer = null;
@@ -203,4 +230,27 @@ function toggleFaq(btn) {
     const icon = btn.querySelector('i');
     if (content) content.classList.toggle('hidden');
     if (icon) icon.classList.toggle('rotate-180');
+}
+
+function renderFooter() {
+    const footer = document.getElementById('otpFooter');
+    if (!footer) return;
+
+    const homeHref = otpHomeHref();
+    const pagesPrefix = otpPagesPrefix();
+    const year = new Date().getFullYear();
+
+    footer.className = 'bg-charcoal text-slate-300 mt-10';
+    footer.innerHTML = `
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+            <p>© ${year} <strong class="text-white">OfficeTools Pro</strong>. All rights reserved. Built for speed, privacy &amp; productivity.</p>
+            <div class="flex flex-wrap items-center gap-5">
+                <a href="${homeHref}" class="hover:text-emerald transition">Home</a>
+                <a href="${pagesPrefix}about.html" class="hover:text-emerald transition">About</a>
+                <a href="${pagesPrefix}privacy-policy.html" class="hover:text-emerald transition">Privacy Policy</a>
+                <a href="${pagesPrefix}terms.html" class="hover:text-emerald transition">Terms</a>
+                <a href="${pagesPrefix}contact.html" class="hover:text-emerald transition">Contact</a>
+            </div>
+        </div>
+    `;
 }

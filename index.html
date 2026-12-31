@@ -8,22 +8,7 @@
 
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
-                    colors: {
-                        navy: { DEFAULT: '#0F2C59', light: '#1E3A8A', dark: '#0A1E3D' },
-                        emerald: { DEFAULT: '#10B981', teal: '#0D9488', soft: '#ECFDF5' },
-                        charcoal: '#1E293B',
-                        softbg: '#F8FAFC'
-                    }
-                }
-            }
-        }
-    </script>
+	<script src="../js/head-init.js"></script>
 
     <!-- Fonts, Icons & Libraries -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -337,6 +322,8 @@
             </div>
         </div>
     </footer>
+	
+	<footer id="otpFooter"></footer>
 
     <!-- Universal Tool Modal -->
     <div id="toolModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-dark/65 backdrop-blur-sm">
